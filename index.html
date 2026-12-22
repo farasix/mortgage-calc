@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" id="vp">
+<meta name="apple-mobile-web-app-title" content="Ипотека">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Ипотека: досрочка или вклад?</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#17202e;--mut:#5d6b7e;--line:#e2e7ee;--field:#fff;--fb:#c9d2de;--soft:#f1f4f8;--green:#12874a;--greenbg:#eaf7f0;--greenink:#0b5e33;--greenline:#b5dfc8;--red:#d0393b;--redbg:#fdeeee;--redink:#9d2224;--blue:#2563c9;--amber:#a86200;--amberbg:#fff8eb;color-scheme:light}
+html[data-theme=dark],html[data-theme=mixed]{--bg:#0e131b;--card:#171e29;--ink:#e8edf5;--mut:#9dabc0;--line:#2b3647;--field:#10161f;--fb:#3b485c;--soft:#202938;--green:#35c47a;--greenbg:#12291f;--greenink:#7ee2ae;--greenline:#2c6a4a;--red:#ff6b6d;--redbg:#321a1d;--redink:#ffa3a4;--blue:#5b93f0;--amber:#f0ad4e;--amberbg:#2e2415;color-scheme:dark}
+html[data-theme=mixed] .card:not(#params),html[data-theme=mixed] .s{--bg:#f5f7fa;--card:#fff;--ink:#17202e;--mut:#5d6b7e;--line:#e2e7ee;--field:#fff;--fb:#c9d2de;--soft:#f1f4f8;--green:#12874a;--greenbg:#eaf7f0;--greenink:#0b5e33;--greenline:#b5dfc8;--red:#d0393b;--redbg:#fdeeee;--redink:#9d2224;--blue:#2563c9;--amber:#a86200;--amberbg:#fff8eb;color-scheme:light}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(60px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left))}
+[hidden]{display:none!important}
+h1{font-size:30px;margin:10px 0 4px;line-height:1.2}
+h2{font-size:19px;margin:0 0 6px}
+h3{font-size:16px;margin:0 0 8px}
+.mut{color:var(--mut)} .small{font-size:13px}
+.card{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+button{font:inherit;cursor:pointer;border:1px solid var(--fb);background:var(--field);color:var(--ink);border-radius:9px;padding:8px 13px}
+button:hover{border-color:var(--blue)}
+button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--fb);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;border-radius:0;padding:7px 12px;font-size:13.5px}
+.tools{justify-content:space-between}
+#tabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0}
+#tabs .seg{display:flex} #tabs button{flex:1;font-weight:700;padding:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:14px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:600}
+label.f span.h{font-weight:400;color:var(--mut);font-size:12px;min-height:18px}
+input,select{font:inherit;padding:8px 10px;border:1px solid var(--fb);border-radius:8px;width:100%;background:var(--field);color:var(--ink);min-width:0}
+input:focus,select:focus{outline:2px solid var(--blue);outline-offset:-1px}
+input.bad{border-color:var(--red);background:var(--redbg)}
+input[type=checkbox]{width:auto}
+input[type=range]{padding:0;border:0;accent-color:var(--blue);height:30px;background:transparent}
+.fld{display:flex;gap:2px;align-items:center}
+.clr{flex:none;width:30px;height:34px;padding:0;border:0;background:transparent;color:var(--mut);opacity:.45;display:inline-flex;align-items:center;justify-content:center;vertical-align:middle}
+.clr:hover,.clr:focus-visible{opacity:1;color:var(--red)}
+.clr svg{width:17px;height:17px}
+#verdict,#sumHead{background:var(--greenbg);border:2px solid var(--green)}
+.win{font-size:32px;font-weight:800;color:var(--greenink);line-height:1.2;margin:4px 0 12px}
+#verdict ol{margin:8px 0 12px;padding-left:22px} #verdict li{margin-bottom:5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 13px}
+.kpi b{display:block;font-size:21px}
+.kpi span{font-size:12.5px;color:var(--mut)}
+.note{border-left:4px solid var(--amber);background:var(--amberbg);padding:9px 13px;border-radius:0 9px 9px 0;margin-top:10px;font-size:14px}
+.stack{display:flex;height:30px;border-radius:8px;overflow:hidden;margin:6px 0;font-size:12.5px;color:#fff;font-weight:600}
+.stack div{display:flex;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden}
+svg{display:block;width:100%;height:auto;overflow:visible;fill:var(--ink)}
+.clr svg{width:17px;height:17px;fill:none}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:8px 0}
+.legend i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:6px}
+#tip{min-height:22px;font-size:13px;color:var(--mut)}
+.plate{font-size:28px;font-weight:800;text-align:center;border-radius:12px;padding:14px;margin-top:10px;background:var(--greenbg);color:var(--greenink);border:1px solid var(--greenline)}
+.plate.neg{background:var(--redbg);color:var(--redink);border-color:var(--red)}
+.plate.zero{background:var(--soft);color:var(--ink);border-color:var(--line)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:860px){.cards{grid-template-columns:1fr}}
+.s{background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;padding:16px;position:relative}
+.s.best{border-color:var(--green);box-shadow:0 6px 22px rgba(18,135,74,.15)}
+.badge{position:absolute;top:-12px;right:14px;background:#12874a;color:#fff;font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px}
+.big{font-size:27px;font-weight:800;margin:4px 0 0}
+dl{margin:10px 0;font-size:13.5px}
+dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding:4px 0}
+dt{color:var(--mut)} dd{margin:0;font-weight:600;text-align:right;white-space:nowrap}
+.end{background:var(--soft);border-radius:9px;padding:10px 12px;font-size:13.5px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;color:var(--mut);font-weight:600;white-space:normal;vertical-align:bottom}
+tr.best td{background:var(--greenbg);font-weight:600}
+details>summary{cursor:pointer;font-weight:700;padding:4px 0}
+details.year{border:1px solid var(--line);border-radius:10px;padding:6px 12px;margin-top:8px}
+details.year summary small{font-weight:400;color:var(--mut);margin-left:8px}
+.fact .fld input{min-width:84px;padding:5px 7px;font-size:13.5px}
+.fact input[readonly]{background:var(--soft);color:var(--mut);min-width:84px;padding:5px 7px;font-size:13.5px}
+.mode{font-size:13px;font-weight:700;padding:5px 11px;border-radius:20px;background:var(--soft);color:var(--ink)}
+.mode.act{background:var(--amberbg);color:var(--amber)}
+.pos{color:var(--green)} .neg{color:var(--red)}
+.speech p{font-size:16.5px;margin:10px 0}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pc ul{margin:6px 0;padding-left:20px} .pc li{margin-bottom:6px}
+#tz{overflow-wrap:anywhere} #tz table{margin:8px 0} #tz td,#tz th{white-space:normal} #tz h2{margin-top:18px} #tz h3{margin-top:12px}
+#tz code{background:var(--soft);padding:1px 5px;border-radius:4px}
+.exp{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:flex-end;margin-top:6px}
+.exp button{padding:4px 14px;font-size:13px;font-weight:700}
+.exp button:disabled{opacity:.5;cursor:wait}
+.st{width:100%}.st td,.st th{white-space:normal;vertical-align:top}.st td:nth-child(2){text-align:left;color:var(--mut)}.st th:nth-child(2){text-align:left}
+.human{font-size:16px;margin-top:10px}
+html.exporting .scroll,html.exporting #sched{overflow:visible!important;max-height:none!important}
+html.m .exp{justify-content:flex-start} html.m .exp button{min-height:34px}
+html.m table.st td:nth-child(2){text-align:right}
+.panel{background:var(--card);border:2px solid var(--blue);border-radius:12px;padding:10px 12px;margin-top:8px;display:flex;flex-direction:column;gap:8px;max-height:45vh;overflow:auto}
+.btn{display:inline-block;border:1px solid var(--fb);border-radius:9px;padding:6px 13px;font-size:13.5px;color:var(--ink);text-decoration:none;background:var(--field)}
+.btn.main{background:var(--blue);border-color:var(--blue);color:#fff;font-weight:700}
+.clearbar{margin-top:6px}
+#clearAll{display:inline-flex;align-items:center;gap:7px;color:var(--red);font-weight:600;font-size:13.5px}
+#clearAll svg{width:17px;height:17px}
+table.simple td,table.simple th{white-space:normal}
+.steps li{margin-bottom:8px}
+.calc{max-width:520px;border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.calc .res{border:0;font-size:17px}
+#deposits table td,#deposits table th{white-space:normal}
+@media print{
+  [data-noexport],button,.clr,.yclr,#expPanel{display:none!important}
+  body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .scroll,#sched{overflow:visible!important;max-height:none!important}
+  .card,.s,.kpi,tr{break-inside:avoid}
+}
+/* мобильный вид: класс .m ставит переключатель */
+html.m .wrap{max-width:430px;padding-left:calc(10px + env(safe-area-inset-left));padding-right:calc(10px + env(safe-area-inset-right))}
+html.m h1{font-size:22px}
+html.m .card{padding:13px}
+html.m input,html.m select,html.m .fact .fld input,html.m .fact input[readonly]{font-size:16px;min-height:44px;min-width:0;width:100%}
+html.m button{min-height:42px}
+html.m .clr{width:40px;min-height:44px;height:44px}
+html.m .grid,html.m .cards,html.m .pc{grid-template-columns:minmax(0,1fr)}
+html.m .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .kpi b{font-size:17px}
+html.m .win{font-size:23px}
+html.m .plate{font-size:19px}
+html.m .big{font-size:24px}
+html.m .tools .seg{width:100%} html.m .tools .seg button{flex:1}
+html.m .stack{font-size:11px}
+html.m table.stacked thead{display:none}
+html.m table.stacked,html.m table.stacked tbody,html.m table.stacked tr,html.m table.stacked td{display:block;width:100%}
+html.m table.stacked tr{border:1px solid var(--line);border-radius:10px;padding:8px;margin-top:8px}
+html.m table.stacked td{display:flex;justify-content:space-between;align-items:center;gap:8px;border:0;padding:3px 0;text-align:right;white-space:normal}
+html.m table.stacked td::before{content:attr(data-l);text-align:left;color:var(--mut);font-size:12px;font-weight:400;flex:0 0 40%}
+html.m table.stacked td .fld,html.m table.stacked td>input{flex:1}
+html.m .yclr{display:flex!important}
+html.m #sched table{font-size:11px} html.m #sched th,html.m #sched td{padding:5px 2px}
+.yclr{display:none;flex-wrap:wrap;gap:4px;font-size:12px;color:var(--mut);margin:6px 0}
+.yclr span{display:inline-flex;align-items:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="page">
+<div class="row tools" data-noexport>
+  <div class="seg" role="group" aria-label="Тема" id="themeSeg"><button type="button" data-theme-v="light">Светлая</button><button type="button" data-theme-v="dark">Тёмная</button><button type="button" data-theme-v="mixed">Комбинированная</button></div>
+  <div class="seg" role="group" aria-label="Вид" id="viewSeg"><button type="button" data-view-v="auto">Авто</button><button type="button" data-view-v="phone">Телефон</button><button type="button" data-view-v="pc">ПК</button></div>
+</div>
+<nav id="tabs" data-noexport><div class="seg" style="display:flex"><button type="button" id="tabCalc" class="on">Калькулятор</button><button type="button" id="tabSum">Краткая сводка</button></div></nav>
+<div data-noexport>
+  <div class="exp"><span class="small mut">Экспорт экрана:</span><button type="button" data-export="png">PNG</button><button type="button" data-export="pdf">PDF</button><button type="button" id="printBtn">Печать</button><span class="small mut" id="expMsg" role="status"></span></div>
+  <div id="expPanel" class="panel" hidden></div>
+</div>
+<div class="row clearbar" data-noexport>
+  <button type="button" id="clearAll"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="fill:none"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/></svg>Очистить все данные</button>
+  <span class="small mut">Сумма, срок, ставка ипотеки и инфляция останутся.</span>
+  <span id="undoBox" class="small" hidden><b>Данные очищены.</b> Целевой срок возвращён к 7 годам. <button type="button" id="undoBtn">Отменить</button></span>
+</div>
+<h1>Досрочно гасить ипотеку или копить на вкладе?</h1>
+<div class="mut">Один и тот же ежемесячный бюджет, одна и та же дата оценки. Сравниваем, что у вас останется: <b>накопления минус долг банку</b>.</div>
+
+<div id="summary" hidden></div>
+<div id="calc">
+<section class="card" id="params">
+  <div class="row">
+    <button type="button" id="p1">Вернуть значения по графику</button>
+    <span class="mode" id="modeTop"></span>
+  </div>
+  <div class="grid">
+    <label class="f">Сумма кредита, ₽<input id="sum" type="number" min="1" step="any" value="5971496" inputmode="decimal"><span class="h" id="h_sum"></span></label>
+    <label class="f">Срок кредита, лет<input id="term" type="number" min="1" max="50" step="any" value="30" inputmode="decimal"><span class="h" id="h_term"></span></label>
+    <label class="f">Ставка по ипотеке, % годовых<input id="mr" type="number" min="0" max="100" step="any" value="6" inputmode="decimal"><span class="h" id="h_mr"></span></label>
+    <label class="f">Базовая ставка по вкладу, % годовых<input id="dr" type="number" min="0" max="100" step="any" value="14" inputmode="decimal"><span class="h" id="h_dr"></span></label>
+    <label class="f">Целевой срок оценки / погашения, лет<input id="years" type="number" min="1" max="50" step="1" value="7" inputmode="numeric"><span class="h" id="h_years"></span></label>
+    <label class="f">Доплата сверх аннуитета, ₽/мес<input id="extra" type="number" min="0" step="any" value="15000" inputmode="decimal"><span class="h" id="h_extra"></span></label>
+    <label class="f">Инфляция, % годовых<input id="inf" type="number" min="0" max="100" step="any" value="6" inputmode="decimal"><span class="h" id="h_inf"></span></label>
+  </div>
+  <div class="grid">
+    <label class="f">Как считать платежи<select id="calcMode"><option value="bank">Как в графике банка (по дням)</option><option value="simple">Упрощённо (1/12 ставки в месяц)</option></select><span class="h">График банка: первый платёж только проценты.</span></label>
+    <label class="f">Дата выдачи кредита<input id="issue" type="date" value="2026-09-28" min="1990-01-01" max="2100-12-31"><span class="h">Для расчёта по дням.</span></label>
+    <label class="f">День ежемесячного платежа<input id="payDay" type="number" min="1" max="28" step="1" value="26"><span class="h" id="h_payDay">от 1 до 28</span></label>
+  </div>
+  <details style="margin-top:6px">
+    <summary class="small">Дополнительно: налог на проценты по вкладам (по умолчанию выключен)</summary>
+    <div class="grid">
+      <label class="f"><span><input type="checkbox" id="taxOn"> Учитывать НДФЛ на проценты</span><span class="h">Упрощённо: раз в 12 месяцев с начала кредита.</span></label>
+      <label class="f">Ставка налога, %<input id="taxRate" type="number" min="0" max="100" step="any" value="13"><span class="h" id="h_taxRate"></span></label>
+      <label class="f">Необлагаемый доход по процентам, ₽ в год<input id="taxFree" type="number" min="0" step="any" value="160000"><span class="h" id="h_taxFree">Проверьте лимит на свой год. Другие ваши вклады тоже его расходуют.</span></label>
+    </div>
+  </details>
+</section>
+
+<section class="card" id="verdict" aria-live="polite"></section>
+<section class="card" id="annuity"></section>
+
+<section class="card">
+  <h2>График «Ножницы»: долг против накоплений</h2>
+  <div class="small mut" id="scText"></div>
+  <div class="note" id="freeInfo"></div>
+  <div class="row" style="margin-top:8px">
+    <button type="button" id="vTarget" class="on"></button>
+    <button type="button" id="vFree">Дальше: до точки свободы</button>
+  </div>
+  <div class="legend" id="scLegend"></div>
+  <div id="scissors"></div>
+  <div id="tip"></div>
+</section>
+
+<section class="card">
+  <h2 id="slTitle">Перемотать время</h2>
+  <div class="row">
+    <span class="small">Сравнить вклад с досрочкой:</span>
+    <select id="cmp" style="width:auto">
+      <option value="auto">лучшей из двух (авто)</option>
+      <option value="s1">с уменьшением срока</option>
+      <option value="s2">с уменьшением платежа</option>
+    </select>
+    <button type="button" id="play">▶ Проиграть</button>
+  </div>
+  <input type="range" id="slider" min="1" max="84" value="84" aria-label="Месяц">
+  <div class="row" style="justify-content:space-between"><span class="small mut">Месяц 1</span><b id="slNow"></b><span class="small mut" id="slMax"></span></div>
+  <div id="bars"></div>
+  <div class="plate" id="plate"></div>
+  <div class="small mut" id="slNote" style="margin-top:8px;text-align:center"></div>
+</section>
+
+<div class="cards" id="cards"></div>
+
+<section class="card" id="stressBox"></section>
+
+<section class="card" id="compare">
+  <h2 id="tblTitle">Что останется в конце срока</h2>
+  <div id="simple"></div>
+  <details style="margin-top:12px">
+    <summary class="small">Подробные цифры (все колонки)</summary>
+    <div class="scroll" id="table"></div>
+    <div class="small mut" style="margin-top:8px"><b>«Чистая позиция»</b> = накопления минус долг. Число с минусом — столько вы ещё будете должны банку, если отдать ему все накопления.</div>
+  </details>
+</section>
+
+<section class="card" id="caveats"></section>
+
+<details class="card" id="schedBox">
+  <summary>Полный график платежей без досрочных взносов</summary>
+  <div id="schedInfo" class="small" style="margin:10px 0"></div>
+  <div class="scroll" id="sched" style="max-height:460px;overflow:auto"></div>
+</details>
+
+<details class="card" id="depBox">
+  <summary>Вклады: сколько всего внесено и как они работают</summary>
+  <div id="deposits"></div>
+</details>
+
+<details class="card" id="factBox">
+  <summary>Учёт фактических платежей и разных вкладов по годам</summary>
+  <div class="row" style="margin:12px 0">
+    <span class="mode" id="modeFact"></span>
+    <button type="button" id="fill">Заполнить планом</button>
+    <button type="button" id="clear">Очистить факт (сброс)</button>
+    <label class="small">Досрочные платежи в факте уменьшают:
+      <select id="factType" style="width:auto"><option value="term">срок</option><option value="pay">платёж</option></select>
+    </label>
+  </div>
+  <div class="small mut">
+    <p><b>Как считается.</b> Пустой месяц берётся из плана: доплата из настроек идёт на вклад под базовую ставку. Если в месяце заполнена хотя бы одна сумма, вторая пустая считается нулём. Впишите 0, если в этом месяце ничего не откладывали.</p>
+    <p>Для честного сравнения все три стратегии получают одну и ту же фактическую сумму месяца (вклад + досрочка), а также ставку и срок вклада этого месяца. То, что вы сделали на самом деле, показано отдельно как <b>«Ваш факт»</b>.</p>
+    <p>Суммы вносите сверх <b>первоначального</b> аннуитета. Если после досрочек платёж уменьшился, разница добавляется на вклад автоматически, её вписывать не нужно. Ставка без срока действует до конца расчёта. Если указан срок, после него деньги переходят под базовую ставку. Введённые данные сохраняются в этом браузере, если он это разрешает.</p>
+  </div>
+  <div id="yearsBox"></div>
+</details>
+</div>
+<details class="card" id="iosBox">
+  <summary>Как удобно пользоваться на iPhone и можно ли сделать приложение в Telegram</summary>
+  <h3 style="margin-top:12px">iPhone</h3>
+  <ul>
+    <li><b>Не открывайте файл прямо из «Файлов» или из чата.</b> iPhone покажет предпросмотр, в котором расчёты не работают.</li>
+    <li>Удобнее всего разместить <code>index.html</code> на бесплатном хостинге (GitHub Pages, Cloudflare Pages, Netlify), открыть ссылку в Safari и нажать «Поделиться» → «На экран “Домой”». Появится значок, как у приложения.</li>
+    <li><b>Учтите:</b> в файле записаны сумма и условия вашего кредита. Ссылку сможет открыть любой, кто её узнает.</li>
+    <li>Выберите вид «Телефон» или «Авто». Для быстрого ответа открывайте вкладку «Краткая сводка».</li>
+    <li>Файлы PNG и PDF сохраняйте через «Поделиться» → «Сохранить в Файлы».</li>
+    <li>Факт по месяцам хранится только в этом браузере. Если очистить данные Safari, он пропадёт, поэтому иногда сохраняйте PDF.</li>
+  </ul>
+  <h3>Telegram Mini App</h3>
+  <p>Сделать можно: этот же файл открывается внутри Telegram.</p>
+  <ol>
+    <li>Разместите файл на хостинге с адресом <code>https://</code>.</li>
+    <li>В Telegram напишите @BotFather и создайте бота командой <code>/newbot</code>.</li>
+    <li>Там же привяжите адрес: настройки бота → Menu Button (или <code>/newapp</code>).</li>
+    <li>Откройте бота и нажмите кнопку меню.</li>
+  </ol>
+  <p><b>Ограничение:</b> обычное скачивание файлов внутри Telegram не работает. Попробуйте «Поделиться», а если не получится, откройте ту же ссылку в Safari. Надёжное скачивание внутри Telegram требует отдельной доработки с сервером.</p>
+</details>
+
+<details class="card" id="tzBox">
+  <summary>Техническое задание на этот калькулятор</summary>
+  <div class="row" style="margin:10px 0"><button type="button" id="tzCopy">Копировать ТЗ</button><button type="button" id="tzSave">Скачать .md</button><span class="small mut" id="tzMsg"></span></div>
+  <div id="tz"></div>
+</details>
+</div>
+<script type="text/plain" id="tzSrc"># ТЗ: калькулятор «Ипотека: досрочное погашение или вклад»
+
+## 0. Роль, цель и принципы
+
+Ты — senior frontend-разработчик и финансовый аналитик. Создай с нуля один автономный файл `index.html`: интерактивный калькулятор, который простым языком и графиками показывает, что выгоднее: досрочно гасить ипотеку или копить на вкладе.
+
+Принципы, они важнее красоты:
+- Убеждать только честными цифрами. Вывод «вклад выгоднее» не зашит: при других параметрах победить может досрочка или может быть ничья.
+- Ни одного статичного числа или вывода в интерфейсе. Всё пересчитывается при каждом вводе (событие `input`). Исключение: текст этого ТЗ, встроенный внизу.
+- Каждая цифра объяснима: пользователь видит, откуда взялись деньги и куда они ушли.
+- Расчёт совпадает с графиком банка, а не с упрощённой формулой.
+- Утверждения вроде «вклад впереди в любом месяце» выводятся только после проверки всех месяцев.
+
+## 1. Технические требования
+
+- Один файл `index.html`, запуск двойным кликом. Без библиотек, CDN, внешних шрифтов и картинок. Графики на чистом SVG, иконки — inline SVG.
+- Интерфейс на русском, шрифт `system-ui`, адаптивная вёрстка.
+- Деньги с разделителями тысяч (`1 234 567 ₽`), настоящий знак минус, в графике платежей с копейками.
+- Нет ошибок в консоли, нет `NaN` и `Infinity` на экране.
+- Некорректное или пустое поле подсвечивается, расчёт берёт последнее корректное значение и пишет об этом под полем.
+- `localStorage` (факт, тема, вид) только внутри `try/catch`.
+- При вводе в таблицу факта поля не перерисовываются: фокус и курсор не теряются.
+
+## 2. Входные параметры
+
+| Поле | По умолчанию | Ограничения |
+|---|---|---|
+| Сумма кредита, ₽ | 5971496 | от 1 |
+| Срок кредита, лет | 30 | 1–50 |
+| Ставка по ипотеке, % годовых | 6 | 0–100 |
+| Базовая ставка по вкладу, % годовых | 14 | 0–100, капитализация раз в месяц |
+| Целевой срок оценки, лет | 7 | целое, 1–50 |
+| Доплата сверх платежа, ₽/мес | 15000 | от 0 |
+| Инфляция, % годовых | 6 | 0–100 |
+| Способ расчёта | по графику банка | или упрощённый (1/12 ставки) |
+| Дата выдачи | 28.09.2026 | |
+| День платежа | 26 | целое, 1–28 |
+| НДФЛ на проценты по вкладам | выключен | ставка 13 %, необлагаемый доход 160 000 ₽ в год; оба поля редактируемые |
+
+Одна кнопка пресета «Вернуть значения по графику». Других пресетов нет.
+
+Под полями — динамические подсказки: сумма прописью цифр, число платежей и аннуитет, месячная ставка, эффективная годовая ставка вклада, номер месяца оценки, весь месячный бюджет, сколько стоит 1 ₽ в конце срока в сегодняшних деньгах.
+
+## 3. Финансовая модель
+
+### 3.1. График банка (режим по умолчанию)
+
+- Число регулярных платежей n = срок в годах × 12.
+- Аннуитет A = S·i / (1 − (1+i)^−n), где i = ставка/12; округляется до копеек. При ставке 0 A = S/n. Для значений по умолчанию A = 35 802,14 ₽.
+- Даты платежей: каждое заданное число месяца строго после выдачи и строго до даты окончания (дата выдачи + срок), затем сама дата окончания. Здесь получается 361 платёж: с 26.10.2026 по 26.09.2056 и последний 28.09.2056.
+- Проценты за период = остаток × годовая ставка × доля года; округляются до копеек.
+- Доля года считается по фактическим дням: дни каждого календарного года делятся на 365 или 366 этого года. Период, переходящий через 31 декабря, делится на две части.
+- Первый платёж (когда платежей n+1) состоит только из процентов.
+- Следующие платежи = min(аннуитет, остаток + проценты), но не меньше процентов.
+- Последний платёж = остаток + проценты.
+- Даты с выходных не переносятся.
+
+### 3.2. Упрощённый режим
+n платежей, проценты = остаток × ставка / 12, без дат и округления до копеек.
+
+### 3.3. Единый бюджет
+Бюджет месяца t = платёж месяца t по первоначальному графику (после его окончания — аннуитет A) + доплата. Он одинаков во всех сценариях, включая первый «процентный» платёж. Всё, что не ушло банку, остаётся у клиента: на вкладе или «под подушкой».
+
+### 3.4. Порядок операций в месяце
+1. Начислить проценты по вкладам на остаток прошлого месяца; закрыть транши с истекшим сроком.
+2. Заплатить банку обязательный платёж по действующему графику.
+3. Сделать досрочное погашение, не больше остатка долга.
+4. Остаток бюджета положить на вклад. Он начинает приносить доход со следующего месяца.
+5. Каждые 12 месяцев удержать налог, если он включён: max(0, проценты за период − лимит) × ставка налога.
+
+### 3.5. Сценарии
+- **Базовый:** только обязательный платёж, свободные деньги лежат под 0 %.
+- **Стратегия 1, уменьшаем срок:** весь свободный бюджет идёт в досрочку. После закрытия кредита весь бюджет идёт на вклад. Излишек в месяц закрытия тоже на вклад.
+- **Стратегия 2, уменьшаем платёж:** в досрочку идёт только доплата. Аннуитет пересчитывается на оставшееся число платежей (N − t, где N — всего платежей). Разница между первоначальным и новым платежом идёт на вклад.
+- **Стратегия 3, вклад:** банку только обязательный платёж, всё свободное на вклад. На целевую дату накопления гасят долг.
+
+Сравнение всегда на одну дату по **чистой позиции = накопления − остаток долга**. Целевой месяц = лет × 12. Если целевой срок равен сроку кредита, в расчёт входит и последний, 361-й платёж.
+
+### 3.6. Вклад и транши
+- Без индивидуальных параметров деньги идут в общий котёл под базовую ставку.
+- Если у месяца задана своя ставка или срок, создаётся транш. Он растёт по своей ставке (пустая — базовая) указанное число месяцев, затем вся сумма переходит в общий котёл.
+- Пустой срок — ставка действует до конца расчёта.
+- Ставка и срок месяца применяются ко всем деньгам этого месяца во всех сценариях.
+
+### 3.7. Фактические данные
+В каждом месяце есть четыре поля: «Положили на вклад», «Ставка», «Срок», «Внесли в досрочку».
+- Обе суммы пусты: берётся план (доплата из настроек идёт на вклад).
+- Заполнена хотя бы одна сумма: вторая пустая равна 0. Ноль означает «ничего не было», он отличается от пустого поля.
+- Свободные деньги месяца = вклад + досрочка. Стратегии 1–3 получают одну и ту же сумму и каждая распоряжается ею по своим правилам.
+- Отдельный сценарий **«Ваш факт»** повторяет реальное распределение: досрочка как введена, остальное на вклад. Переключатель задаёт, уменьшают ли досрочки срок или платёж.
+- Если после досрочки платёж уменьшился, разница в «факте» идёт на вклад автоматически.
+- Разовый взнос нельзя описывать как «в среднем столько-то в месяц». Пиши общую сумму и «в те же месяцы».
+
+### 3.8. Производные показатели
+- Выгода к базовому = чистая позиция стратегии − чистая позиция базового.
+- В сегодняшних ценах = сумма / (1 + инфляция)^лет.
+- Выигрыш вклада в месяце = чистая позиция стратегии 3 − чистая позиция досрочки. По умолчанию сравнение с лучшей из стратегий 1 и 2.
+- **Точка свободы:** первый месяц, где накопления стратегии 3 ≥ долга по первоначальному графику. Ищется на всём сроке кредита; может не наступить или лежать дальше целевого срока.
+- **Граница ставки вклада:** бинарным поиском найти ставку, при которой вклад и лучшая досрочка равны (по плановым суммам). Без налога она близка к ставке ипотеки. Если доплаты нет, не показывать.
+- **Доля процентов за целевой срок** (по графику без досрочки): выплачено, проценты, доля процентов в выплатах, проценты / погашенный основной долг.
+- Победитель — наибольшая чистая позиция. Разница меньше 1 ₽ считается равенством; при трёхсторонней ничьей бейдж не ставить.
+
+## 4. Интерфейс
+
+### 4.1. Верхняя панель
+- Переключатель «Калькулятор / Краткая сводка», остаётся на экране при прокрутке.
+- Переключатель темы: Светлая / Тёмная / Комбинированная.
+- Переключатель вида: Авто / Телефон / ПК.
+- Кнопки PNG / PDF / Печать (раздел 7а), доступны в любой конфигурации.
+- Кнопка «Очистить все данные»: сбрасывает базовую ставку вклада и доплату в 0, целевой срок к 7 годам, выключает налог и очищает весь факт по всем годам. Сумму, срок, ставку ипотеки, инфляцию и параметры графика не трогает. После очистки 30 секунд доступна кнопка «Отменить». Не использовать `confirm()`: он блокируется во встроенных окнах.
+- Индикатор «Режим: плановый расчёт» / «Режим: учтены фактические данные».
+
+### 4.2. Калькулятор, блоки по порядку
+1. Параметры.
+2. **Вердикт простыми словами** (зелёный): победитель крупно; что делать каждый месяц; сколько отдано банку; сколько на вкладе; остаток долга; хватит ли накоплений закрыть долг (если нет — сколько не хватит и когда хватит); выигрыш в рублях и в сегодняшних ценах; граница ставки; строка про «Ваш факт».
+3. **Доля процентов в аннуитете** за целевой срок с цветной полосой «проценты / долг». Обязательно честная оговорка: это не скрытая ставка, банк берёт ту же ставку на остаток долга, и сравнивать вклад нужно с ней.
+4. **График «Ножницы»:** долг по графику (красный), накопления (зелёный), точка свободы, зелёная зона после пересечения, подсказка по касанию или наведению, пунктиром линии факта. Две кнопки: целевой срок / до точки свободы. Если точка дальше цели, сразу показывать расширенный вид с пунктиром на целевой дате.
+5. **Перемотка времени:** ползунок от 1 до целевого месяца, кнопка «Проиграть», выбор досрочки для сравнения. Две пары столбиков (долг и накопления): «деньги в досрочку» и «деньги на вклад». Под ними блок «Откуда эти цифры»: дата платежа, долг по графику без досрочки, сколько свободных денег накоплено, куда программа их мысленно направила, что сделано по факту. Затем крупная плашка «Ваш чистый выигрыш на X-й месяц» (зелёная, красная или нейтральная) и честная статистика, в скольких месяцах вклад впереди и отстаёт.
+6. **Три карточки стратегий:** у лучшей зелёная рамка и бейдж «ПРИБЫЛЬНЕЕ». Чистая выгода, она же в сегодняшних ценах, выплачено банку, проценты, погашенный долг, остаток долга, сумма на вкладе, чистая позиция, налог, «Что происходит в конце срока» (сняли, отдали банку, осталось в кармане или долг).
+7. **«Что останется в конце срока»** — простая таблица для неспециалиста (раздел 4.6). Подробная таблица всех колонок — внутри свёрнутого списка.
+8. **Что проверить перед решением:** ставка вклада не гарантирована, налог, дисциплина, ликвидность и лимит страхования вкладов, ограничения модели, это не индивидуальная рекомендация. Если базовая ставка 0 %, а в факте есть срочные вклады, предупредить, что после срока деньги не растут.
+9. `<details>` «Вклады: сколько всего внесено и как они работают» (раздел 4.7).
+9а. `<details>` «Как пользоваться на iPhone и Telegram Mini App» (раздел 4.8).
+9б. `<details>` «Полный график платежей»: №, дата, по кредиту, проценты, итого, остаток; итоги.
+10. `<details>` «Учёт фактических платежей по годам»: столько вложенных списков «Год N», сколько лет в целевом сроке. В каждом 12 месяцев с датами: обязательный платёж (только чтение, из графика «факта») и четыре поля ввода. В заголовке года — долг и вклад на конец года. Кнопки «Заполнить планом» и «Очистить факт (сброс)».
+11. `<details>` «Техническое задание»: полный текст этого ТЗ, кнопки «Копировать» и «Скачать .md».
+
+### 4.3. Краткая сводка (вторая вкладка)
+- Строка с текущими параметрами.
+- Крупный вывод и три ключевые цифры.
+- Укороченный график: выигрыш вклада против досрочки по месяцам (выше нуля зелёный, ниже красный) и полосы выгоды трёх стратегий.
+- Сильная, убедительная речь из 2–3 абзацев о текущей конфигурации: что делать, что это даёт в деньгах, какой ценой и при каком условии вывод перевернётся.
+- Два списка: плюсы и минусы именно этого варианта, с цифрами.
+- Пояснение точки свободы и жизненные стресс-тесты (раздел 4.4).
+- Кнопка «Копировать сводку».
+- Речь и списки меняются по ситуации: победил вклад, победила досрочка или ничья.
+
+### 4.4. Жизненные стресс-тесты
+Блок под карточками стратегий и в сводке. В каждой ситуации заново считается «вклад против лучшей досрочки»:
+- всё по плану;
+- ставка вклада снижается на 2 пункта каждый год, не ниже 4 %;
+- через 2 года ставка вклада резко падает до «ипотека минус 2 пункта»;
+- ставка вклада сразу ниже на 4 пункта;
+- декрет или урезали зарплату: два года откладывается вдвое меньше;
+- доплаты прекращаются совсем;
+- доход растёт: доплата +10 % в год;
+- разовые 500 000 ₽ в 13-м месяце;
+- налог на проценты (если он выключен в настройках);
+- переезд: расчёт на 36-м месяце.
+
+Отдельно: «потеряли работу на 24-м месяце» — на сколько обязательных платежей хватит накоплений в каждой стратегии. Предупреждение, когда вклад превышает страховой лимит 1,4 млн ₽. Для короткого целевого срока даты ситуаций сдвигаются внутрь срока. В конце — вывод словами: в скольких ситуациях что выигрывает.
+
+### 4.5. Человеческий язык
+- **Точка свободы** всегда объясняется рядом с графиком и в сводке: это первый месяц, когда денег на вкладе не меньше долга; с этого дня кредит можно закрыть одним платежом, но не обязательно. С номером и датой платежа.
+- Вместо «чистая позиция −X» в выводах писать «если отдать банку все накопления, вы останетесь должны X» или «закроете долг, и ещё останется X».
+- Блок факта отвечает на три вопроса: что вы сделали (сколько на вклад и в досрочку), что получится в конце, можно ли было лучше и на сколько.
+- Каждый смысловой блок заканчивается законченным выводом, что это значит для человека.
+
+### 4.6. Простая таблица и выгода
+- Вступление: четыре способа распорядиться одними и теми же свободными деньгами (сумма) за N лет; главный вопрос — сколько вы будете должны в конце, если отдать все накопления.
+- Ровно 4 колонки: Способ · Долг банку · Накоплено · Если закрыть долг накоплениями («должны X» или «останется X», без пугающих минусов, с пометкой, насколько это лучше «подушки»). Лучший способ помечен.
+- «Разбор по шагам»: по одному абзацу на способ простыми словами.
+- «Что значит выгода над досрочкой»: два итога рядом и вычитание; пояснение, что это не выплата, а меньший долг; сумма в сегодняшних ценах; пример на 100 000 ₽ за год с двумя ставками.
+- Под плашкой ползунка тоже показать оба долга, из которых получен выигрыш.
+
+### 4.7. Блок про вклады
+- Всего за срок: вписано на вклад, вписано в досрочку, по плану за пустые месяцы, общий итог. В заголовке каждого года — свободные деньги за год.
+- Явно сказать, что эта же общая сумма в вариантах досрочки автоматически считается досрочными взносами, и показать, сколько внесено в стратегиях 1 и 2.
+- Механика: деньги не снимаются и не тратятся; проценты капитализируются ежемесячно; ставка из факта действует только указанный срок, затем вклад продлевается под базовую ставку из настроек, а не под прежнюю. С числовым примером.
+- Список вкладов пользователя: месяц, сумма, ставка и срок, сумма в конце срока, сумма на целевую дату.
+
+### 4.8. iPhone и Telegram
+- Предупредить: из приложения «Файлы» открывается предпросмотр без выполнения скриптов; нужен браузер или HTTPS-хостинг и «На экран “Домой”». Публичная ссылка раскрывает данные кредита.
+- Telegram Mini App: возможен при размещении по HTTPS и настройке бота через @BotFather. Скачивание blob-файлов внутри Telegram не работает; нативное скачивание требует HTTPS-ссылки, то есть сервера.
+
+## 5. Иконки очистки
+
+- Рядом с **каждым числовым полем ввода** (параметры, налог, все четыре колонки факта) — маленькая полупрозрачная кнопка с inline SVG, `aria-label` и подсказкой. При наведении становится ярче.
+- Поля, где 0 допустим (ставки, доплата, инфляция, налог, суммы факта), сбрасываются в `0`.
+- Поля, где 0 недопустим (сумма, срок, целевой срок, день платежа), очищаются.
+- «Ставка» и «Срок» в факте очищаются: это возвращает базовую ставку и бессрочный режим, а не ставит 0 %.
+- В заголовке каждой колонки ввода внутри года — такая же кнопка, сбрасывающая колонку за этот год.
+- Сброс сразу пересчитывает проект.
+
+## 6. Темы
+
+- Все цвета, включая SVG, заданы CSS-переменными.
+- Светлая: светлый фон и светлые карточки.
+- Тёмная: тёмные фон, карточки, поля, графики.
+- Комбинированная: тёмные фон и панель параметров, светлые карточки с результатами.
+- Контраст текста достаточный во всех трёх; выбор запоминается.
+
+## 7. Мобильный вид
+
+- Целевые экраны iPhone Pro 11–18: ширина 375 (11 Pro), 390 (12–13 Pro), 393 (14–15 Pro), 402 (16–18 Pro); также Pro Max до 440 CSS px.
+- «Авто» включает мобильную вёрстку на узком экране, «Телефон» — принудительно (на ПК колонка около 430 px), «ПК» — настольная вёрстка, в том числе на телефоне.
+- `viewport-fit=cover` и `env(safe-area-inset-*)`.
+- Шрифт полей не меньше 16 px (иначе iOS масштабирует страницу), зоны нажатия около 44 px.
+- Параметры и карточки в одну колонку. Таблицы факта и сводная превращаются в карточки с подписями полей.
+- Нет горизонтальной прокрутки всей страницы. Графики перерисовываются по ширине, а не просто сжимаются.
+
+## 7а. Экспорт PNG и PDF
+
+Без библиотек. Экспорта в Excel нет. Экспортируется то, что на экране: вкладка, тема, вид, открытые раскрывающиеся блоки. Элементы управления в файл не попадают. Сверху — дата и название конфигурации.
+
+- **PNG:** собственная отрисовка страницы на canvas (без `foreignObject`), через `toDataURL`. Масштаб до 2×, не более 16 млн пикселей; длинная страница делится на части.
+- **PDF:** страницы A4 из того же снимка, разрывы не режут строки и графики, номера страниц; узкий вид — в две колонки на альбомном листе.
+- **Выдача файла:** после создания показать панель с кнопками «Скачать», «Открыть» и «Поделиться» (Web Share API, если доступен). На компьютере скачивание запускается само. На iPhone — через «Поделиться».
+- **Печать:** кнопка `window.print()` и стили `@media print` как запасной способ получить PDF.
+
+## 8. Типичные ошибки, которых нельзя допускать
+
+- Считать проценты как 1/12 ставки и 360 равных платежей, когда банк считает по дням.
+- Давать стратегиям разные бюджеты или сравнивать суммы платежей при разном остатке долга.
+- Молча перенаправлять деньги из колонки «на вклад» в досрочку без объяснения: пользователь видит долг, не похожий на график.
+- Обещать закрытие кредита на целевую дату, когда накоплений не хватает.
+- Называть долю процентов «реальной ставкой».
+- Применять чужую ставку вклада только к одной стратегии.
+- Рисовать графики на скрытой вкладке с нулевой шириной.
+
+## 9. Приёмочные проверки
+
+### 9.1. График банка (значения по умолчанию)
+
+| № | По кредиту | Проценты | Остаток |
+|---|---|---|---|
+| 1 | 0,00 | 27 485,24 | 5 971 496,00 |
+| 2 | 5 372,05 | 30 430,09 | 5 966 123,95 |
+| 3 | 6 380,16 | 29 421,98 | 5 959 743,79 |
+| 4 | 5 431,94 | 30 370,20 | 5 954 311,85 |
+| 5 | 5 459,62 | 30 342,52 | 5 948 852,23 |
+| 6 | 8 421,12 | 27 381,02 | 5 940 431,11 |
+| 7 | 5 530,35 | 30 271,79 | 5 934 900,76 |
+| 8 | 6 534,14 | 29 268,00 | 5 928 366,62 |
+| 9 | 5 591,83 | 30 210,31 | 5 922 774,79 |
+| 10 | 6 593,94 | 29 208,20 | 5 916 180,85 |
+| 11 | 5 653,93 | 30 148,21 | 5 910 526,92 |
+| 12 | 5 682,74 | 30 119,40 | 5 904 844,18 |
+| 13 | 6 682,36 | 29 119,78 | 5 898 161,82 |
+| 345 | 32 835,42 | 2 966,72 | 549 343,25 |
+| 346 | 33 093,05 | 2 709,09 | 516 250,20 |
+| 347 | 33 171,39 | 2 630,75 | 483 078,81 |
+| 348 | 33 340,42 | 2 461,72 | 449 738,39 |
+| 349 | 33 584,25 | 2 217,89 | 416 154,14 |
+| 350 | 33 681,46 | 2 120,68 | 382 472,68 |
+| 351 | 33 915,97 | 1 886,17 | 348 556,71 |
+| 352 | 34 030,01 | 1 772,13 | 314 526,70 |
+| 353 | 34 203,73 | 1 598,41 | 280 322,97 |
+| 354 | 34 469,46 | 1 332,68 | 245 853,51 |
+| 355 | 34 552,72 | 1 249,42 | 211 300,79 |
+| 356 | 34 762,96 | 1 039,18 | 176 537,83 |
+| 357 | 34 904,98 | 897,16 | 141 632,85 |
+| 358 | 35 105,58 | 696,56 | 106 527,27 |
+| 359 | 35 260,77 | 541,37 | 71 266,50 |
+| 360 | 35 439,97 | 362,17 | 35 826,53 |
+| 361 | 35 826,53 | 11,75 | 0,00 |
+
+Итого у банка: проценты 6 944 795,78 ₽, последний платёж 35 838,28 ₽. Расчёт по правилам раздела 3.1 даёт 6 944 795,82 и 35 838,32 ₽, а остаток в строках 345–360 выше на 0,03 ₽. Это известное расхождение округления: не подгоняй его зашитыми числами.
+
+### 9.2. Контрольные результаты (без налога)
+
+По умолчанию, 84-й месяц:
+- долг по графику 5 362 195 ₽, на вкладе 2 120 637 ₽;
+- чистая позиция: базовый −4 102 195, стратегия 1 −3 800 993, стратегия 2 −3 718 103, стратегия 3 −3 241 557;
+- выигрыш вклада у лучшей досрочки 476 546 ₽;
+- точка свободы — 135-й месяц.
+
+Разовый взнос: базовая ставка 0, доплата 0, срок 10 лет, месяц 1: вклад 800 000 под 14 % на 6 месяцев:
+- досрочка с уменьшением срока: долг 3 560 211 ₽;
+- вклад: долг 5 008 646 ₽, накопления 857 659 ₽;
+- вклад отстаёт на 590 776 ₽;
+- при базовой ставке 14 % вклад, наоборот, впереди на 1 286 330 ₽.
+
+### 9.3. Крайние случаи
+Ставка вклада ниже, равна и выше ипотечной; доплата 0 и огромная; ставка ипотеки 0; сумма 1; срок 1 год; целевой срок больше срока кредита; пустые поля; ширина 375 px; все три темы.
+
+### 9.4. Проверка экспорта
+Для каждой комбинации тема × вид × вкладка: PNG и PDF создаются, открываются и совпадают с экраном. Проверить на настоящем iPhone в Safari.
+
+## 10. Результат работы
+
+Готовый `index.html`, проверенный в браузере: нет ошибок в консоли, цифры сходятся с разделом 9. Сообщи, какие допущения сделаны и что не удалось проверить.
+</script>
+
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 0});
+const nf2 = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 2});
+const num = v => nf.format(Math.round(v) || 0).replace('-', '−');
+const rub = v => num(v) + '\u00a0₽';
+const sgn = v => (Math.round(v) > 0 ? '+' : '') + rub(v);
+const pct = v => nf2.format(v) + '%';
+const plural = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y === 1 ? a : y > 1 && y < 5 ? b : c; };
+const yrs = n => nf2.format(n) + ' ' + (Number.isInteger(n) ? plural(n, 'год', 'года', 'лет') : 'года');
+const inYears = n => nf2.format(n) + ' ' + plural(n, 'год', 'года', 'лет');
+const mons = n => n + ' ' + plural(n, 'месяц', 'месяца', 'месяцев');
+
+/* ---------- состояние ---------- */
+const DEFAULTS = {sum: 5971496, term: 30, mr: 6, dr: 14, years: 7, extra: 15000, inf: 6};
+const LIMITS = {sum: [1, 1e12], term: [1, 50], mr: [0, 100], dr: [0, 100], years: [1, 50], extra: [0, 1e10], inf: [0, 100], taxRate: [0, 100], taxFree: [0, 1e12], payDay: [1, 28]};
+const last = {...DEFAULTS, taxRate: 13, taxFree: 160000, payDay: 26};
+let lastIssue = '2026-09-28';   // последнее корректное значение каждого поля
+let facts = {};           // { месяц: {dep, rate, term, pre} } — строки из полей
+let view = 'free';           // если точка свободы дальше цели, сразу показываем и её
+let R = null;             // результаты последнего расчёта
+let timer = null;
+const STORE = 'mortgage-facts-v1';
+try { const s = JSON.parse(localStorage.getItem(STORE)); if (s && typeof s === 'object') { facts = s.facts || {}; if (s.type) $('factType').value = s.type; } } catch (e) {}
+function save() { try { localStorage.setItem(STORE, JSON.stringify({facts, type: $('factType').value})); } catch (e) {} }
+
+function readParams() {
+  const p = {};
+  for (const k in LIMITS) {
+    const el = $(k), v = el.value.trim() === '' ? NaN : Number(el.value);
+    const [lo, hi] = LIMITS[k];
+    const ok = Number.isFinite(v) && v >= lo && v <= hi && ((k !== 'years' && k !== 'payDay') || Number.isInteger(v));
+    el.classList.toggle('bad', !ok);
+    if (ok) last[k] = v;
+    p[k] = last[k];
+  }
+  p.taxOn = $('taxOn').checked;
+  p.factType = $('factType').value;
+  p.n = Math.max(1, Math.round(p.term * 12));
+  p.H = p.years * 12;                 // T — число месяцев в таблице факта
+  p.bank = $('calcMode').value === 'bank';
+  const iv = $('issue').value, okDate = /^(19|20)\d\d-\d\d-\d\d$/.test(iv);
+  $('issue').classList.toggle('bad', !okDate);
+  if (okDate) lastIssue = iv;
+  p.issue = lastIssue;
+  Object.assign(p, calendar(p));
+  p.T = p.H;
+  if (p.H === p.n) p.H = p.N;         // цель = весь срок: учитываем и последний платёж
+  return p;
+}
+
+/* ---------- финансовый движок ---------- */
+function annuity(bal, i, n) {
+  if (bal <= 0 || n <= 0) return 0;
+  return i === 0 ? bal / n : bal * i / (1 - Math.pow(1 + i, -n));
+}
+const round2 = v => Math.round((v + Number.EPSILON) * 100) / 100;
+const DAY = 864e5;
+const yearLen = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365;
+/* доля года между двумя датами: дни каждого года делятся на длину именно этого года */
+function yearFrac(a, b) {
+  const ya = new Date(a).getUTCFullYear(), yb = new Date(b).getUTCFullYear();
+  if (ya === yb) return (b - a) / DAY / yearLen(ya);
+  const end = Date.UTC(ya, 11, 31);
+  return (end - a) / DAY / yearLen(ya) + (b - end) / DAY / yearLen(yb);
+}
+/* даты платежей: каждое N-е число, последний платёж в дату окончания срока */
+function calendar(p) {
+  if (!p.bank) return {N: p.n, dates: null, firstIO: false};
+  const [y, m, d] = p.issue.split('-').map(Number);
+  const start = Date.UTC(y, m - 1, d);
+  const lastDay = new Date(Date.UTC(y, m - 1 + p.n + 1, 0)).getUTCDate();
+  const end = Date.UTC(y, m - 1 + p.n, Math.min(d, lastDay));
+  const dates = [start];
+  for (let k = 0; k <= p.n; k++) { const x = Date.UTC(y, m - 1 + k, p.payDay); if (x > start && x < end) dates.push(x); }
+  dates.push(end);
+  const N = dates.length - 1;
+  return {N, dates, firstIO: N === p.n + 1};
+}
+const dstr = ms => new Date(ms).toLocaleDateString('ru-RU', {timeZone: 'UTC'});
+/* проценты за платёжный период t */
+function interestFor(p, bal, t) {
+  return p.bank ? round2(bal * p.mr / 100 * yearFrac(p.dates[t - 1], p.dates[t])) : bal * p.mr / 1200;
+}
+/* платёж по графику за период t при действующем аннуитете pay */
+function duePayment(p, bal, it, pay, t) {
+  if (t >= p.N) return bal + it;
+  if (t === 1 && p.firstIO) return it;
+  return Math.max(Math.min(pay, bal + it), it);
+}
+const baseAnnuity = p => { const a = annuity(p.sum, p.mr / 1200, p.n); return p.bank ? round2(a) : a; };
+/* первоначальный график без досрочных взносов */
+function bankSchedule(p) {
+  const rows = [], A = baseAnnuity(p);
+  let bal = p.sum;
+  for (let t = 1; t <= p.N && bal > 0; t++) {
+    const it = interestFor(p, bal, t), pay = duePayment(p, bal, it, A, t);
+    bal -= pay - it; if (p.bank) bal = round2(bal); if (bal < 0.005) bal = 0;
+    rows.push({t, pay, it, pr: pay - it, bal});
+  }
+  return rows;
+}
+const val = s => (s === undefined || s === '' || !Number.isFinite(Number(s)) || Number(s) < 0) ? null : Number(s);
+
+/* Что происходит в конкретном месяце: фактические значения или план */
+function monthInput(p, t, useFacts) {
+  const f = useFacts && t <= p.H ? facts[t] : null;
+  const d = f ? val(f.dep) : null, pre = f ? val(f.pre) : null;
+  const rate = f ? val(f.rate) : null, tm = f ? val(f.term) : null;
+  const filled = d !== null || pre !== null;
+  const dep = filled ? (d || 0) : p.extra, prep = filled ? (pre || 0) : 0;
+  return {dep, pre: prep, X: dep + prep, rate, term: tm === null ? null : Math.floor(tm) || null};
+}
+
+/* kind: base | s1 (срок) | s2 (платёж) | s3 (вклад) | fact */
+function simulate(p, kind, T, useFacts) {
+  const i = p.mr / 100 / 12;
+  let baseD = p.dr / 100 / 12;
+  const A0 = baseAnnuity(p), plan = bankSchedule(p);
+  let bal = p.sum, pay = A0, pool = 0, cash = 0, tr = [];
+  let paid = 0, intr = 0, prepaid = 0, yearInt = 0, taxTotal = 0, depInt = 0, closed = null;
+  const rows = [{m: 0, debt: bal, sav: 0, net: -bal, oblig: 0}];
+  for (let t = 1; t <= T; t++) {
+    let mi = monthInput(p, t, useFacts);
+    if (p.scn) mi = p.scn(t, mi);                          // жизненный стресс-сценарий
+    if (p.baseAt) baseD = p.baseAt(t) / 1200;
+    // 1. проценты по вкладам за месяц
+    let g = pool * baseD; pool += g;
+    const keep = [];
+    for (const x of tr) {
+      const gi = x.v * x.i; x.v += gi; g += gi; x.left--;
+      if (x.left <= 0) pool += x.v; else keep.push(x);
+    }
+    tr = keep; yearInt += g; depInt += g;
+    // 2. обязательный платёж
+    let oblig = 0;
+    if (bal > 0) {
+      const it = interestFor(p, bal, t);
+      oblig = duePayment(p, bal, it, pay, t);
+      bal -= oblig - it; if (p.bank) bal = round2(bal); intr += it; paid += oblig;
+      if (bal < 0.005) bal = 0;
+    }
+    // 3. бюджет месяца = платёж по первоначальному графику + доплата (после конца графика — аннуитет)
+    let free = (t <= p.N ? (plan[t - 1] ? plan[t - 1].pay : 0) : A0) + mi.X - oblig;
+    let pre = 0;
+    if (kind === 's1') pre = Math.min(free, bal);
+    else if (kind === 's2') pre = Math.min(mi.X, bal);
+    else if (kind === 'fact') pre = Math.min(mi.pre, bal);
+    if (pre > 0) {
+      bal -= pre; free -= pre; paid += pre; prepaid += pre;
+      if (p.bank) bal = round2(bal);
+      if (bal < 0.005) bal = 0;
+      if (kind === 's2' || (kind === 'fact' && p.factType === 'pay')) pay = p.bank ? round2(annuity(bal, i, p.N - t)) : annuity(bal, i, p.N - t);
+    }
+    if (bal === 0 && closed === null) closed = t;
+    // 4. деньги на вклад (или «под подушку»)
+    if (free > 1e-9) {
+      if (kind === 'base') cash += free;
+      else if (mi.rate === null && mi.term === null) pool += free;
+      else tr.push({v: free, i: mi.rate === null ? baseD : mi.rate / 100 / 12, left: mi.term === null ? Infinity : mi.term});
+    }
+    // 5. налог раз в год
+    if (p.taxOn && t % 12 === 0) {
+      const tax = Math.max(0, yearInt - p.taxFree) * p.taxRate / 100;
+      pool -= tax; taxTotal += tax; yearInt = 0;
+    }
+    const sav = kind === 'base' ? cash : pool + tr.reduce((s, x) => s + x.v, 0);
+    rows.push({m: t, debt: bal, sav, net: sav - bal, oblig, paid, intr, pre: prepaid});
+  }
+  const e = rows[T];
+  return {kind, rows, paid, intr, prepaid, principal: p.sum - e.debt, debt: e.debt, sav: e.sav, net: e.net,
+          pay: bal > 0 ? (T < p.N ? pay : 0) : 0, closed, taxTotal, depInt};
+}
+
+function hasFacts(p) {
+  for (let t = 1; t <= p.H; t++) {
+    const f = facts[t];
+    if (f && ['dep', 'rate', 'term', 'pre'].some(k => val(f[k]) !== null)) return true;
+  }
+  return false;
+}
+
+/* ставка вклада, при которой вклад и лучшая досрочка дают одинаковый итог */
+function breakeven(p) {
+  if (p.extra <= 0) return null;
+  const diff = r => { const q = {...p, dr: r};
+    return simulate(q, 's3', p.H, false).net - Math.max(simulate(q, 's1', p.H, false).net, simulate(q, 's2', p.H, false).net); };
+  let lo = 0, hi = 100;
+  if (diff(hi) < -0.5) return null;
+  for (let k = 0; k < 30; k++) { const m = (lo + hi) / 2; if (diff(m) < -0.5) lo = m; else hi = m; }
+  return hi;
+}
+
+const NAMES = {
+  base: 'Базовый: доплата «под подушку»',
+  s1: '1. Досрочно, уменьшаем срок',
+  s2: '2. Досрочно, уменьшаем платёж',
+  s3: '3. Вклад вместо досрочки',
+  fact: 'Ваш факт'
+};
+const SHORT = {s1: 'досрочное погашение с уменьшением срока', s2: 'досрочное погашение с уменьшением платежа', s3: 'вклад вместо досрочки'};
+
+function compute() {
+  const p = readParams();
+  const fm = hasFacts(p);
+  const S = {};
+  for (const k of ['base', 's1', 's2', 's3']) S[k] = simulate(p, k, p.H, fm);
+  if (fm) S.fact = simulate(p, 'fact', p.H, true);
+  const three = [S.s1, S.s2, S.s3];
+  const top = Math.max(...three.map(s => s.net));
+  const winners = three.filter(s => top - s.net < 1).map(s => s.kind);
+  const win = winners.includes('s3') ? 's3' : winners[0];
+  const bestPre = S.s2.net > S.s1.net ? 's2' : 's1';
+  const Tlong = Math.max(p.H, p.N);
+  const long = simulate(p, 's3', Tlong, fm);
+  const sched = simulate(p, 'base', Tlong, fm);
+  let free = null;
+  for (let t = 1; t <= Tlong; t++) if (long.rows[t].sav >= sched.rows[t].debt - 0.005) { free = t; break; }
+  let X = 0, factDep = 0, factPre = 0; for (let t = 1; t <= p.H; t++) { const mi = monthInput(p, t, fm); X += mi.X; factDep += mi.dep; factPre += mi.pre; }
+  return {p, fm, S, winners, win, tie: winners.length === 3, bestPre, long, sched, free,
+          A: baseAnnuity(p), plan: bankSchedule(p), avgX: X / p.H, totalX: X, factDep, factPre, be: breakeven(p),
+          real: v => v / Math.pow(1 + p.inf / 100, p.years)};
+}
+
+/* ---------- жизненные стресс-тесты ---------- */
+function stressTests(res) {
+  const {p, fm} = res, H = p.H;
+  const half = Math.max(1, Math.min(24, Math.floor(H / 2)));       // «через два года» (или раньше при коротком сроке)
+  const run = (mod) => {
+    const q = {...p, ...mod};
+    const s1 = simulate(q, 's1', H, fm), s2 = simulate(q, 's2', H, fm), s3 = simulate(q, 's3', H, fm);
+    return s3.net - Math.max(s1.net, s2.net);
+  };
+  const list = [];
+  const add = (name, desc, mod) => { const diff = run(mod); list.push({name, desc, diff, who: Math.abs(diff) < 1 ? 'ничья' : diff > 0 ? 'вклад' : 'досрочка'}); };
+  const money = f => ({scn: (t, mi) => { const k = f(t, mi); return k === null ? mi : {...mi, dep: k.dep, pre: k.pre, X: k.dep + k.pre}; }});
+  const scale = (t, mi, a) => ({dep: mi.dep * a, pre: mi.pre * a});
+  add('Всё по плану', 'Для сравнения: ничего не меняется.', {});
+  add('Ставки по вкладам постепенно снижаются', 'Базовая ставка падает на 2 пункта каждый год, но не ниже 4%.', {baseAt: t => Math.max(Math.min(4, p.dr), p.dr - 2 * Math.floor((t - 1) / 12))});
+  add('Резкое падение ставок', 'Через ' + mons(half) + ' вклады дают на 2 пункта меньше ипотеки.', {baseAt: t => t <= half ? p.dr : Math.max(0, p.mr - 2)});
+  add('Ставка вклада сразу ниже на 4 пункта', 'Базовая ставка ' + pct(Math.max(0, p.dr - 4)) + ' на весь срок.', {dr: Math.max(0, p.dr - 4)});
+  add('Декрет или урезали зарплату', 'Начиная с ' + (Math.floor(half / 2) + 1) + '-го месяца два года откладываете вдвое меньше.', money((t, mi) => t > half / 2 && t <= half / 2 + 24 ? scale(t, mi, .5) : null));
+  add('Откладывать больше не получается', 'После ' + half + '-го месяца доплаты прекращаются совсем.', money((t, mi) => t > half ? scale(t, mi, 0) : null));
+  add('Доход растёт', 'Каждый год откладываете на 10% больше.', money((t, mi) => scale(t, mi, Math.pow(1.1, Math.floor((t - 1) / 12)))));
+  add('Премия или наследство 500 000 ₽', 'Разовая сумма в ' + Math.min(13, H) + '-м месяце.', money((t, mi) => t === Math.min(13, H) ? {dep: mi.dep + 500000, pre: mi.pre} : null));
+  if (!p.taxOn) add('Проценты по вкладу обложены налогом', 'НДФЛ ' + pct(p.taxRate) + ' сверх ' + rub(p.taxFree) + ' в год.', {taxOn: true});
+  // переезд: результат на более раннюю дату
+  const move = Math.max(1, Math.min(36, H));
+  const m3 = res.S.s3.rows[move].net - Math.max(res.S.s1.rows[move].net, res.S.s2.rows[move].net);
+  list.push({name: 'Продаёте квартиру и переезжаете', desc: 'Всё рассчитывается на ' + move + '-м месяце вместо ' + H + '-го.', diff: m3, who: Math.abs(m3) < 1 ? 'ничья' : m3 > 0 ? 'вклад' : 'досрочка'});
+  const jobRows = ['s1', 's2', 's3'].map(k => {
+    const x = res.S[k].rows[half];
+    const pay = x.debt > 0 ? res.S[k].rows[Math.min(H, half + 1)].oblig || x.oblig : 0;
+    return {key: k, name: NAMES[k], sav: x.sav, pay, months: x.debt <= 0 ? 999 : pay > 0 ? x.sav / pay : 0};
+  });
+  // страховой лимит
+  let over = 0; for (let t = 1; t <= H; t++) if (res.S.s3.rows[t].sav > 1.4e6) { over = t; break; }
+  return {list, job: {month: half, rows: jobRows}, over};
+}
+function stressHTML() {
+  const {stress} = R;
+  const wins = stress.list.filter(x => x.who === 'вклад').length, loses = stress.list.filter(x => x.who === 'досрочка').length, n = stress.list.length;
+  const sumUp = loses === 0 && wins ? 'Ни в одной из этих ситуаций досрочка не обгоняет вклад.' : wins === 0 && loses ? 'Ни в одной из этих ситуаций вклад не обгоняет досрочку.' : wins || loses ? 'Вклад выигрывает в ' + wins + ' ситуациях из ' + n + ', досрочка — в ' + loses + '. Смотрите, какие из них похожи на вашу жизнь.' : 'Во всех ситуациях разницы нет.';
+  const verdict = x => x.who === 'ничья' ? 'разницы нет' : '<b class="' + (x.who === 'вклад' ? 'pos' : 'neg') + '">' + (x.who === 'вклад' ? 'вклад' : 'досрочка') + ' лучше на ' + rub(Math.abs(x.diff)) + '</b>';
+  const best = stress.job.rows.reduce((a, b) => b.months > a.months ? b : a);
+  return '<h2>Жизненные стресс-тесты</h2><div class="mut small">Что будет, если жизнь пойдёт не по плану. Сравнивается вклад с лучшей из двух досрочек.</div>' +
+    '<table class="st stacked"><thead><tr><th>Ситуация</th><th>Что происходит</th><th>Что выгоднее</th></tr></thead><tbody>' +
+    stress.list.map(x => '<tr><td data-l="Ситуация"><b>' + x.name + '</b></td><td data-l="Что происходит">' + x.desc + '</td><td data-l="Что выгоднее">' + verdict(x) + '</td></tr>').join('') + '</tbody></table>' +
+    '<p class="human">' + sumUp + '</p>' +
+    '<h3 style="margin-top:16px">Потеряли работу на ' + stress.job.month + '-м месяце: сколько платежей покроют накопления?</h3>' +
+    '<div class="kpis">' + stress.job.rows.map(x => kpi(x.months === 999 ? 'долга нет' : nf.format(Math.floor(x.months)) + ' мес.', x.name + ': на счёте ' + rub(x.sav) + (x.pay ? ', платёж ' + rub(x.pay) : ''))).join('') + '</div>' +
+    '<div class="small">' + (best.months === 999 ? 'Там, где долг уже закрыт, платить нечего.' : best.months < 1 ? 'Запаса нет ни в одном варианте: сначала накопите подушку хотя бы на несколько платежей.' : 'Самый большой запас даёт вариант «' + best.name.replace(/^\d\. /, '') + '». Деньги, внесённые досрочно, назад не получить, а обязательный платёж всё равно нужно вносить.') + '</div>' +
+    (stress.over ? '<div class="note"><b>Страховка вкладов.</b> Начиная с ' + stress.over + '-го месяца на вкладе больше 1,4 млн ₽. Это стандартный лимит страхования в одном банке: разделите деньги между банками и проверьте действующие условия.</div>' : '');
+}
+
+/* ---------- отрисовка ---------- */
+function renderHints() {
+  const {p, A} = R;
+  const set = (id, t) => $('h_' + id).textContent = $(id).classList.contains('bad') ? ($(id).value === '' ? 'Поле очищено, в расчёте пока ' : 'Некорректно, используется ') + nf2.format(p[id]) : t;
+  set('sum', rub(p.sum));
+  set('term', p.N + ' ' + plural(p.N, 'платёж', 'платежа', 'платежей') + ', аннуитет ' + nf2.format(round2(A)) + '\u00a0₽');
+  set('mr', 'в месяц: ' + pct(p.mr / 12) + ' на остаток долга');
+  for (const id of ['issue', 'payDay']) $(id).disabled = !p.bank;
+  set('dr', 'с капитализацией: ' + pct((Math.pow(1 + p.dr / 1200, 12) - 1) * 100) + ' в год');
+  set('years', 'сравниваем на ' + p.H + '-м месяце');
+  set('extra', 'весь бюджет: ' + rub(A + p.extra) + ' в месяц');
+  set('inf', '1 ₽ через ' + inYears(p.years) + ' ≈ ' + nf2.format(R.real(1)) + ' ₽ сегодня');
+}
+
+function renderVerdict() {
+  const {p, S, win, tie, bestPre, A, avgX, fm, real, winners, be} = R;
+  const w = S[win], pre = S[bestPre], s3 = S.s3;
+  let html0 = false;
+  const amt = fm ? 'фактическую доплату (в среднем ' + rub(avgX) + ')' : rub(p.extra);
+  const budget = rub(A + (fm ? avgX : p.extra));
+  let title, steps = [];
+  if (tie) {
+    title = 'Все три стратегии дают одинаковый результат';
+    steps = [avgX <= 0 ? 'Доплаты нет, поэтому сравнивать нечего. Впишите сумму в поле «Доплата», чтобы увидеть разницу.'
+      : 'При таких ставках рубль на вкладе зарабатывает столько же, сколько экономит рубль досрочки. Выбирайте то, что удобнее: вклад оставляет деньги под рукой.'];
+  } else {
+    title = 'Выгоднее всего: ' + winners.map(k => SHORT[k]).join(' и ');
+    if (win === 's3') steps = [
+      'Каждый месяц платите банку только обязательные <b>' + rub(A) + '</b>.',
+      'В тот же день кладите <b>' + amt + '</b> на вклад под ' + pct(p.dr) + ' (или выше). Проценты не снимайте.',
+      'Досрочно ничего не вносите. Через ' + inYears(p.years) + ' снимите накопления и направьте их банку.'];
+    else if (win === 's1') steps = [
+      'Каждый месяц отдавайте банку весь бюджет <b>' + budget + '</b>: платёж и досрочный взнос.',
+      'В заявлении на досрочное погашение выбирайте <b>«уменьшить срок»</b>.',
+      w.closed && w.closed <= p.H ? 'Кредит закроется на ' + w.closed + '-м месяце. После этого весь бюджет кладите на вклад.' : 'Продолжайте так все ' + mons(p.H) + '.'];
+    else steps = [
+      'Каждый месяц платите обязательный платёж и вносите досрочно <b>' + amt + '</b>.',
+      'Выбирайте <b>«уменьшить платёж»</b>.',
+      'Разницу между прежним платежом ' + rub(A) + ' и новым кладите на вклад.'];
+  }
+  const short = w.debt - w.sav;
+  if (fm && !tie) {
+    const total = '<b>' + rub(R.totalX) + '</b> за ' + mons(p.H);
+    const pays = 'Платите банку обязательный платёж по графику.';
+    steps = win === 's3'
+      ? [pays, 'Те же деньги, что в таблице факта (всего ' + total + '), кладите на вклад в те же месяцы и под те же ставки.', 'Досрочно ничего не вносите.']
+      : [pays, 'Те же деньги, что в таблице факта (всего ' + total + '), вносите <b>досрочно</b> в те же месяцы, выбирая <b>«уменьшить ' + (win === 's1' ? 'срок' : 'платёж') + '»</b>.',
+         win === 's1' ? 'Всё, что освободится после закрытия кредита, кладите на вклад.' : 'Разницу между прежним и новым платежом кладите на вклад.'];
+    html0 = true;
+  }
+  let close;
+  if (w.debt < 0.5) close = 'К ' + p.H + '-му месяцу долга уже нет, на руках <b>' + rub(w.sav) + '</b>.';
+  else if (short <= 0) close = '<b>Да, хватит.</b> Долг ' + rub(w.debt) + ' закрывается целиком, и ещё остаётся <b>' + rub(-short) + '</b>.';
+  else close = '<b>Нет, на полное закрытие не хватит.</b> На счёте ' + rub(w.sav) + ', долг ' + rub(w.debt) + '. После взноса накоплений останется ' + rub(short) + ' долга.' +
+    (R.free ? ' Накопления догонят долг на ' + R.free + '-м месяце (' + nf2.format(R.free / 12) + ' г.), если ставка ' + pct(p.dr) + ' сохранится.' : '');
+  const other = win === 's3' ? pre : s3;
+  const diff = w.net - other.net;
+  const otherName = win === 's3' ? 'лучшим вариантом досрочки (' + (bestPre === 's1' ? 'уменьшение срока' : 'уменьшение платежа') + ')' : 'вкладом';
+  let html = '<div class="small mut">ГЛАВНЫЙ ВЕРДИКТ ПРОСТЫМИ СЛОВАМИ · горизонт ' + yrs(p.years) + (fm ? ' · с учётом факта' : '') + '</div>' +
+    '<div class="win">' + title + '</div>' + (html0 ? '<div class="small mut">Сравнение по вашим суммам из таблицы факта:</div>' : '') + '<ol>' + steps.map(s => '<li>' + s + '</li>').join('') + '</ol>' +
+    '<div class="kpis">' +
+    kpi(rub(w.paid), 'отдадите банку за ' + mons(p.H) + (w.debt > 0.5 ? ' (без финального взноса)' : '')) +
+    kpi(rub(w.sav), 'будет на вкладе') +
+    kpi(rub(w.debt), 'остаток долга на эту дату') +
+    (tie ? '' : kpi(sgn(diff), 'на столько меньше вы будете должны по сравнению с ' + otherName) + kpi(sgn(real(diff)), 'этот выигрыш в сегодняшних ценах')) +
+    '</div><div><b>Хватит ли накоплений, чтобы закрыть долг?</b> ' + close + '</div>';
+  if (!tie && win === 's3') html += '<div style="margin-top:8px">Проще говоря: при том же расходе из кошелька ваш долг за вычетом накоплений будет на <b>' + rub(diff) + '</b> лучше, чем если гасить досрочно' +
+    (bestPre !== 's1' ? ', и на <b>' + rub(s3.net - S.s1.net) + '</b> лучше, чем при сокращении срока' : '') + '.</div>';
+  if (!tie && be !== null) html += '<div class="note"><b>Где граница:</b> по плановым суммам вклад не проигрывает досрочке, пока средняя ставка по нему не ниже примерно <b>' + pct(be) + '</b>. Сейчас в расчёте ' + pct(p.dr) + '. Если ставки по вкладам упадут ниже границы, выгоднее гасить досрочно.</div>';
+  if (fm) html += factStory();
+  const tail = win === 's3' ? 'деньги держите на вкладе и банку раньше срока не несите' : 'свободные деньги несите в досрочное погашение';
+  html += '<div class="human"><b>Итог простыми словами:</b> ' + (tie ? 'разницы нет, делайте так, как вам спокойнее.' : tail + '. Если через ' + inYears(p.years) + ' отдать банку всё накопленное, вы ' + human(w.net) + '. При другом способе вы ' + human(other.net) + '.') + '</div>';
+  $('verdict').innerHTML = html;
+}
+/* чистая позиция человеческими словами */
+const human = net => net < -0.5 ? 'останетесь должны банку ' + rub(-net) : net > 0.5 ? 'закроете долг, и ещё останется ' + rub(net) : 'ровно закроете долг';
+const freedomText = () => '<b>Что такое точка свободы.</b> Это первый месяц, когда денег на вкладе не меньше, чем вы должны банку. С этого дня кредит можно закрыть одним платежом в любой момент. Закрывать не обязательно: пока вклад приносит больше, чем стоит ипотека, деньгам выгоднее лежать на вкладе. ' +
+  (R.free ? 'При нынешних параметрах это ' + R.free + '-й платёж' + (R.p.bank && R.free <= R.p.N ? ' (' + dstr(R.p.dates[R.free]) + ')' : '') + ', примерно через ' + nf2.format(R.free / 12) + ' г.' : 'При нынешних параметрах такой месяц не наступает.');
+function factStory() {
+  const {p, S, win, tie, factDep, factPre} = R, f = S.fact, w = S[win], d = f.net - w.net;
+  const how = factPre > 0 && factDep > 0 ? rub(factDep) + ' положили на вклад и ' + rub(factPre) + ' внесли в досрочку' : factPre > 0 ? 'всё свободное (' + rub(factPre) + ') внесли в досрочку' : 'всё свободное (' + rub(factDep) + ') положили на вклад, досрочно не вносили';
+  const bestWay = win === 's3' ? 'держать всё на вкладе' : 'внести всё досрочно с ' + (win === 's1' ? 'уменьшением срока' : 'уменьшением платежа');
+  const verdict = tie ? 'Как бы вы ни распределили эти деньги, итог был бы тем же.'
+    : Math.abs(d) < 1 ? '<b>Вы всё сделали наилучшим образом:</b> при тех же суммах другой способ не дал бы больше.'
+    : d < 0 ? '<b>Можно было лучше:</b> если ' + bestWay + ', ваш итог был бы на <b>' + rub(-d) + '</b> выгоднее.'
+    : '<b>Ваше сочетание оказалось удачнее</b> любого из трёх простых способов на <b>' + rub(d) + '</b>.';
+  return '<div class="note"><b>Как у вас на самом деле.</b> За ' + mons(p.H) + ' вы ' + how + '. Если в конце срока отдать банку все накопления (' + rub(f.sav) + '), вы <b>' + human(f.net) + '</b>. ' + verdict + '</div>';
+}
+const kpi = (v, t) => '<div class="kpi"><b>' + v + '</b><span>' + t + '</span></div>';
+
+function renderAnnuity() {
+  const {p, sched} = R;
+  const end = sched.rows[p.H], paid = end.paid, intr = end.intr, bal = end.debt;
+  const princ = p.sum - bal, share = paid ? intr / paid * 100 : 0, mark = princ > 0 ? intr / princ * 100 : 0;
+  const ex = R.plan[p.firstIO && R.plan[1] ? 1 : 0], first = ex.it, exPay = ex.pay;
+  $('annuity').innerHTML = '<h2>Реальная доля процентов в аннуитете за ' + inYears(p.years) + '</h2>' +
+    '<div class="mut">Ставка ' + pct(p.mr) + ' выглядит скромно, но в ' + ex.t + '-м платеже ' + rub(exPay) + ' проценты занимают <b>' + rub(first) + '</b> (' + pct(exPay ? first / exPay * 100 : 0) + '), а долг уменьшается только на <b>' + rub(exPay - first) + '</b>.</div>' +
+    '<div class="kpis">' + kpi(rub(paid), 'всего выплачено банку по графику') + kpi(rub(intr), 'из них ушло на проценты') +
+    kpi(pct(share), 'доля процентов в каждом отданном рубле') + kpi(pct(mark), 'наценка: проценты к погашенному долгу') + '</div>' +
+    '<div class="stack"><div style="width:' + share + '%;background:var(--red)">проценты ' + rub(intr) + '</div><div style="width:' + (100 - share) + '%;background:var(--blue)">долг ' + rub(princ) + '</div></div>' +
+    '<div class="small">Из каждых 100 ₽ банку на проценты уходит <b>' + nf.format(share) + ' ₽</b>. На каждые 100 ₽ погашенного долга приходится <b>' + nf.format(mark) + ' ₽</b> процентов.</div>' +
+    '<div class="note"><b>Важно не перепутать:</b> это не скрытая ставка. Банк берёт те же ' + pct(p.mr) + ' годовых на остаток долга. Доля процентов высока потому, что в начале остаток большой. Досрочный рубль экономит именно ' + pct(p.mr) + ' в год, и с этим числом нужно сравнивать ставку вклада (' + pct(p.dr) + ').</div>';
+}
+
+/* --- ножницы --- */
+function niceMax(v) { const e = Math.pow(10, Math.floor(Math.log10(Math.max(v, 1)))); const f = v / e; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * e; }
+const short = v => Math.abs(v) >= 1e9 ? nf2.format(v / 1e9) + ' млрд' : Math.abs(v) >= 1e6 ? nf2.format(v / 1e6) + ' млн' : Math.abs(v) >= 1e3 ? nf.format(v / 1e3) + ' тыс' : nf.format(v);
+
+function renderScissors() {
+  const {p, long, sched, free, S, fm} = R;
+  const beyond = free !== null && free > p.H;
+  $('vTarget').textContent = 'Целевой срок: ' + inYears(p.years);
+  $('vFree').hidden = !beyond;
+  const mode = beyond ? view : 'target';
+  $('vTarget').classList.toggle('on', mode === 'target'); $('vFree').classList.toggle('on', mode === 'free');
+  const T = mode === 'free' ? Math.min(long.rows.length - 1, Math.ceil(free * 1.12 / 12) * 12) : p.H;
+  $('scText').innerHTML = free === null ? 'Накопления не догоняют долг на всём сроке кредита.'
+    : '<b>Точка свободы: ' + free + '-й месяц</b> (' + nf2.format(free / 12) + ' г.). С этого момента денег на вкладе хватает, чтобы закрыть кредит одним днём.' +
+      (beyond ? ' Это позже вашего целевого срока (' + p.H + ' мес.).' + (mode === 'target' ? ' Нажмите «Дальше», чтобы увидеть пересечение.' : ' Целевая дата отмечена на графике пунктиром.') : '');
+  $('freeInfo').innerHTML = freedomText();
+  $('scLegend').innerHTML = '<span><i style="background:var(--red)"></i>Долг при обязательных платежах</span><span><i style="background:var(--green)"></i>Накопления на вкладе</span>' +
+    (fm ? '<span><i style="background:var(--amber)"></i>Ваш факт: долг (пунктир)</span><span><i style="background:var(--blue)"></i>Ваш факт: накопления (пунктир)</span>' : '') +
+    '<span><i style="background:var(--greenline);height:10px"></i>Зона, где накоплений больше долга</span>';
+
+  const box = $('scissors'), W = Math.max(300, box.clientWidth || 900), Ht = W < 600 ? 300 : 400;
+  const L = 62, Rm = 14, Tp = 30, B = 34;
+  const d = sched.rows.slice(1, T + 1).map(r => r.debt), s = long.rows.slice(1, T + 1).map(r => r.sav);
+  const max = niceMax(Math.max(...d, ...s, fm ? Math.max(...S.fact.rows.slice(1).map(r => Math.max(r.sav, r.debt))) : 0) * 1.04);
+  const x = m => L + (T === 1 ? 0.5 : (m - 1) / (T - 1)) * (W - L - Rm);
+  const y = v => Tp + (1 - Math.max(0, v) / max) * (Ht - Tp - B);
+  const path = a => a.map((v, k) => (k ? 'L' : 'M') + x(k + 1).toFixed(1) + ' ' + y(v).toFixed(1)).join('');
+  let svg = '<svg viewBox="0 0 ' + W + ' ' + Ht + '" role="img" aria-label="Остаток долга и накопления по месяцам" font-size="12" font-family="system-ui,sans-serif">';
+  for (let k = 0; k <= 5; k++) { const v = max * k / 5; svg += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + y(v) + '" y2="' + y(v) + '" style="stroke:var(--line)"/><text x="' + (L - 7) + '" y="' + (y(v) + 4) + '" text-anchor="end" style="fill:var(--mut)">' + short(v) + '</text>'; }
+  const years = T / 12, step = Math.max(1, Math.ceil(years / (W < 600 ? 6 : 12)));
+  for (let k = step; k <= years; k += step) svg += '<text x="' + x(k * 12) + '" y="' + (Ht - 12) + '" text-anchor="' + (k * 12 === T ? 'end' : 'middle') + '" style="fill:var(--mut)">' + k + ' г.</text>';
+  svg += '<text x="' + L + '" y="' + (Ht - 12) + '" style="fill:var(--mut)">1 мес</text>';
+  // зона профита: все участки, где накопления выше долга
+  for (let k = 0; k < T; k++) {
+    if (s[k] < d[k]) continue;
+    let e = k; while (e + 1 < T && s[e + 1] >= d[e + 1]) e++;
+    let pts = [];
+    for (let j = k; j <= e; j++) pts.push(x(j + 1) + ',' + y(s[j]));
+    for (let j = e; j >= k; j--) pts.push(x(j + 1) + ',' + y(d[j]));
+    svg += '<polygon points="' + pts.join(' ') + '" style="fill:var(--green)" opacity=".26"/>';
+    k = e;
+  }
+  svg += '<path d="' + path(d) + '" fill="none" style="stroke:var(--red)" stroke-width="3"/><path d="' + path(s) + '" fill="none" style="stroke:var(--green)" stroke-width="3"/>';
+  if (fm) svg += '<path d="' + path(S.fact.rows.slice(1).map(r => r.debt)) + '" fill="none" style="stroke:var(--amber)" stroke-width="2" stroke-dasharray="6 4"/>' +
+    '<path d="' + path(S.fact.rows.slice(1).map(r => r.sav)) + '" fill="none" style="stroke:var(--blue)" stroke-width="2" stroke-dasharray="6 4"/>';
+  if (mode === 'free') svg += '<line x1="' + x(p.H) + '" x2="' + x(p.H) + '" y1="' + Tp + '" y2="' + (Ht - B) + '" style="stroke:var(--ink)" stroke-dasharray="4 4"/><text x="' + (x(p.H) + 5) + '" y="' + (Tp + 10) + '">целевая дата</text>';
+  if (free !== null && free <= T) {
+    const fx = x(free), fy = y(s[free - 1]), right = fx > W * 0.6;
+    svg += '<line x1="' + fx + '" x2="' + fx + '" y1="' + fy + '" y2="' + (Ht - B) + '" style="stroke:var(--green)" stroke-dasharray="3 3"/><circle cx="' + fx + '" cy="' + fy + '" r="7" style="fill:var(--card);stroke:var(--green)" stroke-width="4"/>' +
+      '<text x="' + (fx + (right ? -12 : 12)) + '" y="' + Math.max(14, fy - 14) + '" text-anchor="' + (right ? 'end' : 'start') + '" font-weight="700" font-size="14" style="fill:var(--greenink)">Точка свободы: ' + free + '-й мес.</text>';
+  }
+  svg += '<line id="cursor" y1="' + Tp + '" y2="' + (Ht - B) + '" style="stroke:var(--mut)" visibility="hidden"/><rect id="hit" x="' + L + '" y="' + Tp + '" width="' + (W - L - Rm) + '" height="' + (Ht - Tp - B) + '" fill="transparent"/></svg>';
+  box.innerHTML = svg;
+  const tipDefault = 'Наведите курсор или коснитесь графика, чтобы увидеть цифры за месяц.';
+  $('tip').textContent = tipDefault;
+  const hit = box.querySelector('#hit'), cur = box.querySelector('#cursor');
+  const move = ev => {
+    const r = box.querySelector('svg').getBoundingClientRect();
+    const px = (ev.clientX - r.left) * W / r.width;
+    const m = Math.min(T, Math.max(1, Math.round((px - L) / (W - L - Rm) * (T - 1)) + 1));
+    cur.setAttribute('x1', x(m)); cur.setAttribute('x2', x(m)); cur.setAttribute('visibility', 'visible');
+    $('tip').innerHTML = '<b>Месяц ' + m + '</b>: долг ' + rub(d[m - 1]) + ' · на вкладе ' + rub(s[m - 1]) + ' · разница ' + sgn(s[m - 1] - d[m - 1]);
+  };
+  hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+}
+
+/* --- ползунок --- */
+function renderSlider() {
+  const {p, S, bestPre, fm} = R;
+  const sl = $('slider');
+  const atEnd = Number(sl.value) >= Number(sl.max);
+  const prev = Number(sl.value);
+  sl.max = p.H; sl.value = atEnd ? p.H : Math.min(prev, p.H);
+  const m = Number(sl.value);
+  const key = $('cmp').value === 'auto' ? bestPre : $('cmp').value;
+  const a = S[key].rows[m], b = S.s3.rows[m];
+  $('slTitle').textContent = 'Перемотать время: Месяц 1 → Месяц ' + p.H;
+  $('slNow').textContent = 'Месяц ' + m + ' (' + Math.ceil(m / 12) + '-й год)';
+  $('slMax').textContent = 'Месяц ' + p.H;
+  let max = 1;
+  for (const k of [key, 's3']) for (const r of S[k].rows) max = Math.max(max, r.debt, r.sav);
+  const box = $('bars'), W = Math.max(300, Math.min(900, box.clientWidth || 900)), H = 300, base = 245, half = W / 2;
+  const bw = Math.min(92, half * 0.34), fs = W < 500 ? 11 : 13;
+  const bar = (cx, v, col, label) => { const h = v / max * 180; return '<rect x="' + (cx - bw / 2) + '" y="' + (base - h) + '" width="' + bw + '" height="' + h + '" rx="5" style="fill:' + col + '"/><text x="' + cx + '" y="' + (base - h - 7) + '" text-anchor="middle" font-weight="700">' + (W < 500 ? short(v) : rub(v)) + '</text><text x="' + cx + '" y="' + (base + 17) + '" text-anchor="middle" style="fill:var(--mut)">' + label + '</text>'; };
+  const group = (cx, title, r, best) => '<text x="' + cx + '" y="18" text-anchor="middle" font-weight="700" font-size="' + (fs + 2) + '">' + title + '</text>' +
+    bar(cx - bw * 0.62, r.debt, 'var(--red)', 'долг') + bar(cx + bw * 0.62, r.sav, 'var(--green)', 'накопления') +
+    '<text x="' + cx + '" y="' + (base + 40) + '" text-anchor="middle" font-weight="700" style="fill:' + (best ? 'var(--greenink)' : 'var(--ink)') + '">' + (r.net < 0 ? (W < 500 ? 'долг ' : 'после расчёта долг: ') : (W < 500 ? 'плюс ' : 'после расчёта останется: ')) + (W < 500 ? short(Math.abs(r.net)) : rub(Math.abs(r.net))) + '</text>';
+  const gain = b.net - a.net;
+  let inSum = 0; for (let t = 1; t <= m; t++) inSum += monthInput(p, t, R.fm).X;
+  box.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:900px;margin:8px auto 0" font-size="' + fs + '" font-family="system-ui,sans-serif" role="img" aria-label="Долг и накопления на выбранный месяц">' +
+    group(half / 2, W < 500 ? 'В досрочку' : inSum > 0 ? 'Если эти деньги — в досрочку' : 'Если гасить досрочно', a, gain < -0.5) + group(half * 1.5, W < 500 ? 'На вклад' : inSum > 0 ? 'Если эти деньги — на вклад' : 'Если класть на вклад', b, gain > 0.5) +
+    '<line x1="' + half + '" x2="' + half + '" y1="10" y2="' + (H - 10) + '" style="stroke:var(--line)"/><line x1="0" x2="' + W + '" y1="' + base + '" y2="' + base + '" style="stroke:var(--fb)"/></svg>';
+  const sch = R.sched.rows[m].debt, pa = a.pre;
+  box.innerHTML += '<div class="end" style="margin:6px 0"><b>Откуда эти цифры (на ' + m + '-й платёж' + (p.bank ? ', ' + dstr(p.dates[Math.min(m, p.N)]) : '') + ')</b><br>' +
+    'Долг <b>по графику банка без досрочных взносов: ' + rub(sch) + '</b>.<br>' +
+    (inSum > 0
+      ? 'Свободные деньги к этому месяцу: ' + rub(inSum) + (R.fm ? ' (из таблицы факта' + (R.factDep > 0 ? ', включая суммы из колонки «Положили на вклад»' : '') + ')' : ' (доплата из настроек)') + '.<br>' +
+        '<b>Слева</b> программа мысленно отправляет их банку досрочно: всего внесено ' + rub(pa) + (key === 's2' ? ' (вместе с разницей в платежах часть денег остаётся на вкладе)' : '') + ', долг ' + rub(a.debt) + '.<br>' +
+        '<b>Справа</b> те же деньги лежат на вкладе, долг идёт ровно по графику.'
+      : 'Свободных денег нет, поэтому обе колонки совпадают с графиком.') +
+    (R.fm ? '<br><b>Как вы сделали на самом деле:</b> долг ' + rub(S.fact.rows[m].debt) + ', накопления ' + rub(S.fact.rows[m].sav) + '.' : '') +
+    (p.dr === 0 && R.fm ? '<br><span class="neg">Базовая ставка вклада равна 0%: когда срок вклада из таблицы заканчивается, деньги перестают приносить доход.</span>' : '') + '</div>';
+  const pl = $('plate');
+  pl.className = 'plate' + (Math.abs(gain) < 0.5 ? ' zero' : gain < 0 ? ' neg' : '');
+  pl.textContent = Math.abs(gain) < 0.5 ? 'На ' + m + '-й месяц разницы нет: 0 ₽'
+    : gain > 0 ? 'Ваш чистый выигрыш на ' + m + '-й месяц: ' + sgn(gain) : 'Вклад отстаёт на ' + m + '-й месяц: ' + sgn(gain);
+  if (Math.abs(gain) >= 0.5) pl.insertAdjacentHTML('beforeend', '<div class="small" style="font-weight:400">после досрочки вы ' + owes(a.net) + ', после вклада ' + owes(b.net) + '</div>');
+  let ahead = 0, behind = 0;
+  for (let t = 1; t <= p.H; t++) { const g = S.s3.rows[t].net - S[key].rows[t].net; if (g > 0.5) ahead++; else if (g < -0.5) behind++; }
+  $('slNote').innerHTML = 'Сравнение с досрочкой «' + (key === 's1' ? 'уменьшение срока' : 'уменьшение платежа') + '». ' +
+    (behind === 0 && ahead > 0 ? '<b>Вклад не отстаёт ни в одном из ' + p.H + ' месяцев</b> и впереди в ' + ahead + ' из них. В первом месяце разницы нет: проценты ещё не успели начислиться.'
+     : ahead === 0 && behind > 0 ? '<b>При этих параметрах досрочка не отстаёт ни в одном месяце</b>, а впереди в ' + behind + ' из ' + p.H + '.'
+     : ahead === 0 ? 'На всём пути стратегии идут вровень.'
+     : 'Вклад впереди в ' + ahead + ' мес., отстаёт в ' + behind + ' мес.' + (fm ? ' Причина в суммах и ставках из таблицы факта.' : ''));
+}
+
+/* --- карточки и таблица --- */
+function endText(k) {
+  const {p, S} = R, s = S[k];
+  let t = '';
+  if (k === 's1' && s.closed && s.closed <= p.H) t = 'Кредит закрыт на ' + s.closed + '-м месяце' + (s.closed < p.H ? ', потом весь бюджет шёл на вклад' : '') + '. ';
+  if (k === 's2' && s.debt > 0.5) t = 'Обязательный платёж снизился с ' + rub(R.A) + ' до <b>' + rub(s.pay) + '</b>. ';
+  const used = Math.min(Math.max(s.sav, 0), s.debt);
+  if (s.debt < 0.5) return t + 'Долга нет. Снимаете <b>' + rub(s.sav) + '</b>, банку ничего не должны, всё остаётся вам.';
+  return t + 'Снимаете <b>' + rub(s.sav) + '</b> → отдаёте банку <b>' + rub(used) + '</b> → ' +
+    (s.sav >= s.debt ? 'кредит закрыт, в кармане <b>' + rub(s.sav - s.debt) + '</b>.' : 'в кармане <b>0 ₽</b>, остаётся долг <b>' + rub(s.debt - s.sav) + '</b>.');
+}
+function renderCards() {
+  const {S, winners, tie, real, p} = R;
+  const line = (a, b) => '<div><dt>' + a + '</dt><dd>' + b + '</dd></div>';
+  $('cards').innerHTML = ['s1', 's2', 's3'].map(k => {
+    const s = S[k], best = !tie && winners.includes(k), gain = s.net - S.base.net;
+    return '<article class="s' + (best ? ' best' : '') + '">' + (best ? '<span class="badge">ПРИБЫЛЬНЕЕ</span>' : '') +
+      '<h3>' + NAMES[k] + '</h3><div class="small mut">Насколько лучше, чем копить «под подушкой»</div><div class="big ' + (gain > 0.5 ? 'pos' : gain < -0.5 ? 'neg' : '') + '">' + sgn(gain) + '</div>' +
+      '<div class="small mut">в сегодняшних ценах: <b>' + sgn(real(gain)) + '</b></div><dl>' +
+      line('Выплачено банку', rub(s.paid)) + line('из них проценты', rub(s.intr)) + line('Погашено основного долга', rub(s.principal)) +
+      line('Остаток долга на ' + p.H + '-й мес.', rub(s.debt)) + line('Сумма на вкладе', rub(s.sav)) + line('Чистая позиция', rub(s.net)) +
+      (p.taxOn ? line('Уплачен налог', rub(s.taxTotal)) : '') +
+      '</dl><div class="end"><b>Что происходит в конце срока</b><br>' + endText(k) + '<br><b>Коротко:</b> вы ' + human(s.net) + '.</div></article>';
+  }).join('');
+}
+function renderTable() {
+  const {S, winners, tie, real, p, fm} = R;
+  const keys = ['base', 's1', 's2', 's3'].concat(fm ? ['fact'] : []);
+    const heads = ['Выплачено банку', 'Проценты', 'Погашено долга', 'Остаток долга', 'Накопления', 'Чистая позиция'];
+  $('table').innerHTML = '<table class="stacked"><thead><tr><th>Сценарий</th><th>Выплачено банку</th><th>Проценты</th><th>Погашено долга</th><th>Остаток долга</th><th>Накопления</th><th>Чистая позиция</th><th>Выгода к базовому</th><th>Выгода в сегодняшних ценах</th></tr></thead><tbody>' +
+    keys.map(k => { const s = S[k], g = s.net - S.base.net;
+      return '<tr class="' + (!tie && winners.includes(k) ? 'best' : '') + '"><td>' + NAMES[k] + '</td>' +
+        [s.paid, s.intr, s.principal, s.debt, s.sav, s.net].map((v, j) => '<td data-l="' + heads[j] + '">' + rub(v) + '</td>').join('') + '<td data-l="Выгода к базовому">' + sgn(g) + '</td><td data-l="В сегодняшних ценах">' + sgn(real(g)) + '</td></tr>'; }).join('') + '</tbody></table>';
+}
+function renderCaveats() {
+  const {p, S} = R;
+  const taxable = !p.taxOn && S.s3.depInt / p.years > p.taxFree * 0.5;
+  $('caveats').innerHTML = '<h2>Что проверить перед решением</h2><ul class="small">' +
+    '<li><b>Ставка ' + pct(p.dr) + ' на ' + inYears(p.years) + ' не гарантирована.</b> Ставки по вкладам меняются. Попробуйте вписать более низкую или задать разные ставки по годам в блоке факта. Экономия от досрочки (' + pct(p.mr) + ') известна заранее.</li>' +
+    '<li><b>Налог на проценты ' + (p.taxOn ? 'учтён упрощённо.' : 'сейчас не учтён.') + '</b> ' + (taxable ? 'В стратегии вклада средний доход по процентам около ' + rub(S.s3.depInt / p.years) + ' в год. Включите налог в дополнительных настройках.' : 'Настройка находится под основными полями.') + '</li>' +
+    '<li><b>Дисциплина.</b> Расчёт верен, только если доплата действительно каждый месяц уходит на вклад и не тратится.</li>' +
+    '<li><b>Ликвидность.</b> Деньги на вкладе доступны при потере дохода, досрочный взнос назад не получить. Проверьте лимит страхования вкладов на один банк.</li>' +
+    '<li><b>Модель.</b> Досрочные взносы и пополнения происходят в дату платежа. Проценты по вкладу начисляются раз в месяц (1/12 ставки). Страховки и комиссии не учтены. Это расчёт по вашим вводным, а не индивидуальная инвестиционная рекомендация.</li></ul>';
+}
+
+function renderSchedule() {
+  const {p, plan} = R;
+  const k2 = v => v.toLocaleString('ru-RU', {minimumFractionDigits: 2, maximumFractionDigits: 2});
+  let ti = 0, tp = 0;
+  const body = plan.map(r => { ti += r.it; tp += r.pay; return '<tr><td>' + r.t + '</td><td>' + (p.bank ? dstr(p.dates[r.t]) : '—') + '</td><td>' + k2(r.pr) + '</td><td>' + k2(r.it) + '</td><td>' + k2(r.pay) + '</td><td>' + k2(r.bal) + '</td></tr>'; }).join('');
+  $('schedInfo').innerHTML = plan.length + ' ' + plural(plan.length, 'платёж', 'платежа', 'платежей') + ' · всего выплат <b>' + k2(tp) + ' ₽</b> · из них проценты <b>' + k2(ti) + ' ₽</b>. ' +
+    (p.bank ? 'Расчётный график: даты не переносятся с выходных, возможны расхождения с банком на копейки.' : 'Упрощённый режим без дат.');
+  $('sched').innerHTML = '<table><thead><tr><th>№</th><th>Дата</th><th>По кредиту, ₽</th><th>Проценты, ₽</th><th>Итого, ₽</th><th>Остаток долга, ₽</th></tr></thead><tbody>' + body + '</tbody></table>';
+}
+
+/* ---------- простая таблица и объяснение выгоды ---------- */
+const owes = net => net < -0.5 ? 'должны <b>' + rub(-net) + '</b>' : net > 0.5 ? 'останется <b class="pos">' + rub(net) + '</b>' : 'ровно <b>0 ₽</b>';
+function renderSimple() {
+  const {p, S, winners, tie, real, fm, totalX, bestPre, A} = R;
+  const keys = ['base', 's1', 's2', 's3'].concat(fm ? ['fact'] : []);
+  const title = {base: 'Под подушку (для сравнения)', s1: 'Досрочно: сокращаем срок', s2: 'Досрочно: уменьшаем платёж', s3: 'Копим на вкладе', fact: 'Как у вас на самом деле'};
+  const gainText = k => { const g = S[k].net - S.base.net; return k === 'base' ? 'точка отсчёта' : Math.abs(g) < 1 ? 'так же, как «под подушку»' : (g > 0 ? 'лучше' : 'хуже') + ' «подушки» на ' + rub(Math.abs(g)); };
+  const s1 = S.s1, s2 = S.s2, s3 = S.s3, base = S.base;
+  const end = s => s.sav > 0.5 ? 'Отдаёте накопления банку и вы <span>' + owes(s.net) + '</span>.' : 'Накоплений нет, вы <span>' + owes(s.net) + '</span>.';
+  const steps = {
+    base: 'Платите ипотеку по графику, а свободные деньги просто откладываете без процентов. Долг банку ' + rub(base.debt) + ', на руках ' + rub(base.sav) + '. ' + end(base) + ' С этим вариантом сравниваются остальные.',
+    s1: 'Свободные деньги сразу отдаёте банку, платёж не меняется, а срок кредита становится короче. ' + (s1.closed && s1.closed <= p.H ? 'Кредит закрывается на ' + s1.closed + '-м платеже, дальше деньги идут на вклад. ' : '') + 'Долг банку ' + rub(s1.debt) + ', накоплено ' + rub(s1.sav) + '. ' + end(s1),
+    s2: 'Свободные деньги отдаёте банку, и он уменьшает ежемесячный платёж' + (s2.debt > 0.5 ? ' (с ' + rub(A) + ' до ' + rub(s2.pay) + ')' : '') + '. Всё, что перестали платить, калькулятор складывает на вклад. Долг банку ' + rub(s2.debt) + ', накоплено ' + rub(s2.sav) + '. ' + end(s2),
+    s3: 'Банку платите только обязательный платёж, свободные деньги лежат на вкладе и растут. Долг банку ' + rub(s3.debt) + ' (вы его досрочно не гасили), зато на вкладе ' + rub(s3.sav) + '. ' + end(s3),
+    fact: fm ? 'Здесь то, что вы вписали в таблицу факта. Долг банку ' + rub(S.fact.debt) + ', накоплено ' + rub(S.fact.sav) + '. ' + end(S.fact) + (Math.abs(S.fact.net - s3.net) < 1 ? ' Совпадает с вариантом «Копим на вкладе», потому что всё ушло на вклад.' : '') : ''
+  };
+  const other = S[bestPre], diff = s3.net - other.net;
+  let explain;
+  if (tie) explain = '<p>Сейчас все способы дают одинаковый итог, поэтому выигрыша нет. ' + (totalX <= 0 ? 'Свободных денег в расчёте нет: впишите доплату и ставку вклада.' : '') + '</p>';
+  else {
+    const better = diff > 0 ? {s: s3, n: 'вклада'} : {s: other, n: 'досрочки'}, worse = diff > 0 ? {s: other, n: 'досрочки'} : {s: s3, n: 'вклада'};
+    const both = better.s.net < 0 && worse.s.net < 0;
+    explain = '<p>Это <b>не деньги, которые вам кто-то выдаст</b>. Это разница между двумя итогами в один и тот же день.</p><div class="calc">' +
+      '<div><span>После ' + worse.n + ' вы</span><span>' + owes(worse.s.net) + '</span></div>' +
+      '<div><span>После ' + better.n + ' вы</span><span>' + owes(better.s.net) + '</span></div>' +
+      '<div class="res"><span>Выгода ' + better.n + ' над ' + (diff > 0 ? 'досрочкой' : 'вкладом') + '</span><span><b>' + rub(Math.abs(diff)) + '</b></span></div></div>' +
+      '<p>' + (both ? 'То есть долг получается на столько меньше: ' + rub(-worse.s.net) + ' − ' + rub(-better.s.net) + ' = ' + rub(Math.abs(diff)) + '. ' : '') +
+      'Из кошелька в обоих случаях ушло поровну. В сегодняшних ценах эта разница равна примерно ' + rub(real(Math.abs(diff))) + ', потому что через ' + inYears(p.years) + ' на те же деньги можно купить меньше.</p>' +
+      '<p><b>Пример попроще.</b> Есть 100 000 ₽ на год. Отдали банку под ' + pct(p.mr) + ' — сэкономили около ' + rub(1000 * p.mr) + ' процентов. Положили на вклад под ' + pct(p.dr) + ' — получили около ' + rub(100000 * (Math.pow(1 + p.dr / 1200, 12) - 1)) + '. Что больше, то и выгоднее.</p>';
+  }
+  $('tblTitle').textContent = 'Что останется через ' + inYears(p.years);
+  $('simple').innerHTML = '<p>Четыре способа распорядиться <b>одними и теми же свободными деньгами: ' + rub(totalX) + '</b> сверх обычного платежа за ' + inYears(p.years) + ' (' + mons(p.H) + '). Главный вопрос: <b>сколько вы будете должны банку в конце</b>, если отдать ему все накопления.</p>' +
+    '<table class="stacked simple"><thead><tr><th>Способ</th><th>Долг банку</th><th>Накоплено</th><th>Если закрыть долг накоплениями</th></tr></thead><tbody>' +
+    keys.map(k => { const best = !tie && winners.includes(k); return '<tr class="' + (best ? 'best' : '') + '"><td data-l="Способ"><span><b>' + title[k] + '</b>' + (best ? ' ★ выгоднее всего' : '') + '</span></td><td data-l="Долг банку">' + rub(S[k].debt) + '</td><td data-l="Накоплено">' + rub(S[k].sav) + '</td><td data-l="В итоге вы"><span>' + owes(S[k].net) + '<span class="small mut" style="display:block">' + gainText(k) + '</span></span></td></tr>'; }).join('') +
+    '</tbody></table><h3 style="margin-top:16px">Разбор по шагам</h3><ol class="steps">' + keys.map(k => '<li><b>' + title[k] + '.</b> ' + steps[k] + '</li>').join('') + '</ol>' +
+    '<h3>Что значит «выгода над досрочкой»</h3>' + explain;
+}
+
+/* ---------- сколько внесено и как работают вклады ---------- */
+function moneyTotals(from, to) {
+  const t = {dep: 0, pre: 0, plan: 0, nFact: 0, nPlan: 0};
+  for (let m = from; m <= to; m++) {
+    const f = facts[m], filled = f && (val(f.dep) !== null || val(f.pre) !== null);
+    const mi = monthInput(R.p, m, R.fm);
+    if (filled) { t.dep += mi.dep; t.pre += mi.pre; t.nFact++; } else { t.plan += mi.X; t.nPlan++; }
+  }
+  t.all = t.dep + t.pre + t.plan;
+  return t;
+}
+function renderDeposits() {
+  const {p, S, fm} = R, t = moneyTotals(1, p.H), b = p.dr / 1200;
+  const list = [];
+  for (let m = 1; m <= p.H; m++) {
+    const mi = monthInput(p, m, fm), f = facts[m];
+    if (!f || !(mi.dep > 0) || (val(f.dep) === null && val(f.pre) === null)) continue;
+    const rate = mi.rate === null ? p.dr : mi.rate, k = mi.term === null ? Infinity : mi.term;
+    const own = Math.min(k, p.H - m), atTerm = mi.dep * Math.pow(1 + rate / 1200, own), after = Math.max(0, p.H - m - k);
+    list.push({m, sum: mi.dep, rate, k, atTerm, end: atTerm * Math.pow(1 + b, after), after});
+  }
+  const ex = list.find(x => Number.isFinite(x.k)) || {sum: 100000, rate: Math.round((p.dr + 3) * 100) / 100, k: 6};
+  const exA = ex.sum * Math.pow(1 + ex.rate / 1200, ex.k), exB = exA * Math.pow(1 + b, 12);
+  $('deposits').innerHTML =
+    '<div class="kpis">' + kpi(rub(t.dep), 'вы вписали в «Положили на вклад» за ' + mons(p.H)) + kpi(rub(t.pre), 'вы вписали в «Внесли в досрочку»') + kpi(rub(t.plan), 'по плану за незаполненные месяцы (' + t.nPlan + ' мес. × доплата)') + kpi(rub(t.all), 'всего свободных денег в расчёте') + '</div>' +
+    '<div class="note"><b>Эта же сумма автоматически посчитана как досрочка.</b> Чтобы сравнение было честным, в вариантах «Досрочно» калькулятор берёт те же ' + rub(t.all) + ' в те же месяцы и отдаёт банку. Внесено досрочно: при сокращении срока <b>' + rub(S.s1.prepaid) + '</b>, при уменьшении платежа <b>' + rub(S.s2.prepaid) + '</b>.' +
+      (t.all - Math.min(S.s1.prepaid, S.s2.prepaid) > 1 ? ' Меньше общей суммы получается, только если кредит уже закрыт: остаток идёт на вклад.' : '') + '</div>' +
+    '<h3 style="margin-top:14px">Как работают вклады в этом калькуляторе</h3><ul>' +
+    '<li><b>Деньги не снимаются и не тратятся.</b> Всё, что попало на вклад, лежит там до конца расчёта.</li>' +
+    '<li><b>Проценты прибавляются каждый месяц</b> и со следующего месяца тоже приносят доход.</li>' +
+    '<li><b>Ставка из таблицы факта действует только на указанный срок.</b> Потом вклад продлевается уже под <b>базовую ставку из настроек (' + pct(p.dr) + ' годовых)</b>, а не под прежнюю.</li>' +
+    '<li>Ставка без срока действует до конца расчёта. Если ставка не указана, сразу берётся базовая.</li>' +
+    (p.dr === 0 ? '<li class="neg">Базовая ставка сейчас 0%: после окончания срока деньги перестают расти.</li>' : '') + '</ul>' +
+    '<div class="note"><b>Пример.</b> ' + rub(ex.sum) + ' под ' + pct(ex.rate) + ' на ' + mons(ex.k) + ' превращаются в ' + rub(exA) + '. Затем эта сумма целиком идёт под базовые ' + pct(p.dr) + ', и ещё через 12 месяцев будет ' + rub(exB) + '.</div>' +
+    (list.length ? '<h3 style="margin-top:14px">Ваши вклады из таблицы факта</h3><table class="stacked"><thead><tr><th>Месяц</th><th>Внесли</th><th>Ставка и срок</th><th>В конце срока вклада</th><th>На ' + p.H + '-й месяц</th></tr></thead><tbody>' +
+      list.map(x => '<tr><td data-l="Месяц">' + x.m + '</td><td data-l="Внесли">' + rub(x.sum) + '</td><td data-l="Ставка и срок">' + pct(x.rate) + (Number.isFinite(x.k) ? ' · ' + x.k + ' мес.' : ' · без срока') + '</td><td data-l="В конце срока">' + (x.after > 0 ? rub(x.atTerm) : 'срок ещё идёт') + '</td><td data-l="На целевую дату">' + rub(x.end) + '</td></tr>').join('') +
+      '</tbody></table><div class="small mut">Без учёта налога.</div>' : '<p class="mut">Вы пока не вписали ни одного вклада в таблицу факта.</p>');
+}
+
+/* ---------- блок факта ---------- */
+let builtYears = 0;
+function buildYears() {
+  const p = R.p;
+  if (builtYears !== p.years) {
+    const box = $('yearsBox');
+    const open = new Set([...box.querySelectorAll('details[open]')].map(d => d.dataset.y));
+    let h = '';
+    for (let y = 1; y <= p.years; y++) {
+      h += '<details class="year" data-y="' + y + '"' + (open.has(String(y)) ? ' open' : '') + '><summary>Год ' + y + '<small id="ys' + y + '"></small></summary>' + yearClear(y) + '<div class="scroll"><table class="fact stacked"><thead><tr><th>Месяц</th><th>Обязательный платёж из графика, ₽</th><th>Положили на вклад, ₽' + clr('col', y, 'dep') + '</th><th>Ставка этого вклада, %' + clr('col', y, 'rate') + '</th><th>Срок этого вклада, мес.' + clr('col', y, 'term') + '</th><th>Внесли в досрочку, ₽' + clr('col', y, 'pre') + '</th></tr></thead><tbody>';
+      for (let m = (y - 1) * 12 + 1; m <= y * 12; m++) {
+        const f = facts[m] || {};
+        const inp = (k, step, label) => '<td data-l="' + label + '"><span class="fld"><input type="number" min="0" step="' + step + '" inputmode="decimal" data-m="' + m + '" data-k="' + k + '" value="' + (val(f[k]) === null ? '' : val(f[k])) + '" aria-label="' + label + ', месяц ' + m + '">' + clr('cell') + '</span></td>';
+        h += '<tr><td data-l="Месяц"><b>' + m + '</b><div class="small mut" id="dt' + m + '"></div></td><td data-l="Платёж по графику, ₽"><input readonly tabindex="-1" id="ob' + m + '" aria-label="Обязательный платёж, месяц ' + m + '"></td>' +
+          inp('dep', 'any', 'Вклад') + inp('rate', 'any', 'Ставка') + inp('term', '1', 'Срок') + inp('pre', 'any', 'Досрочка') + '</tr>';
+      }
+      h += '</tbody></table></div></details>';
+    }
+    box.innerHTML = h;
+    builtYears = p.years;
+  }
+  const actual = R.fm ? R.S.fact : R.S.s3;
+  for (let m = 1; m <= p.T; m++) {
+    $('ob' + m).value = nf2.format(round2(actual.rows[m].oblig));
+    $('ob' + m).title = R.p.bank ? 'Дата платежа: ' + dstr(R.p.dates[Math.min(m, R.p.N)]) : '';
+    $('dt' + m).textContent = R.p.bank && m <= R.p.N ? dstr(R.p.dates[m]) : '';
+    const t = $('yearsBox').querySelector('input[data-m="' + m + '"][data-k="dep"]');
+    t.placeholder = num(p.extra);
+    t.closest('tr').querySelector('[data-k="rate"]').placeholder = nf2.format(p.dr);
+    t.closest('tr').querySelector('[data-k="term"]').placeholder = '—';
+    t.closest('tr').querySelector('[data-k="pre"]').placeholder = '0';
+  }
+  for (let y = 1; y <= p.years; y++) {
+    const r = actual.rows[y * 12];
+    const yt = moneyTotals((y - 1) * 12 + 1, Math.min(y * 12, p.H));
+    $('ys' + y).textContent = 'за год свободных денег ' + rub(yt.all) + ' · на конец года долг ' + rub(r.debt) + ', на вкладе ' + rub(r.sav);
+  }
+  for (const id of ['modeFact', 'modeTop']) {
+    $(id).textContent = R.fm ? 'Режим: учтены фактические данные' : 'Режим: плановый расчёт';
+    $(id).classList.toggle('act', R.fm);
+  }
+}
+
+function update() {
+  R = compute();
+  R.stress = stressTests(R);
+  $('stressBox').innerHTML = stressHTML();
+  renderHints(); renderVerdict(); renderAnnuity(); renderScissors(); renderSlider(); renderCards(); renderTable(); renderSimple(); renderDeposits(); renderCaveats(); renderSchedule(); buildYears(); renderSummary();
+}
+
+/* ---------- события ---------- */
+for (const k in LIMITS) $(k).addEventListener('input', update);
+for (const id of ['taxOn', 'calcMode', 'issue']) $(id).addEventListener('input', update);
+function preset(sum) {
+  const v = {...DEFAULTS, sum};
+  for (const k in v) $(k).value = v[k];
+  $('calcMode').value = 'bank'; $('issue').value = '2026-09-28'; $('payDay').value = 26;
+  update();
+}
+$('p1').onclick = () => preset(5971496);
+$('yearsBox').addEventListener('input', e => {
+  const {m, k} = e.target.dataset; if (!m) return;
+  (facts[m] = facts[m] || {})[k] = e.target.value;
+  e.target.classList.toggle('bad', e.target.validity.badInput || Number(e.target.value) < 0);
+  save(); update();
+});
+function syncFactInputs() {
+  for (const el of $('yearsBox').querySelectorAll('input[data-m]')) { const f = facts[el.dataset.m] || {}; el.value = f[el.dataset.k] ?? ''; el.classList.remove('bad'); }
+}
+$('fill').onclick = () => {
+  const p = readParams();
+  for (let m = 1; m <= p.H; m++) facts[m] = {dep: String(p.extra), rate: '', term: '', pre: '0'};
+  syncFactInputs(); save(); update();
+};
+$('clear').onclick = () => { facts = {}; syncFactInputs(); save(); update(); };
+$('factType').addEventListener('input', () => { save(); update(); });
+$('vTarget').onclick = () => { view = 'target'; renderScissors(); };
+$('vFree').onclick = () => { view = 'free'; renderScissors(); };
+function stop() { clearInterval(timer); timer = null; $('play').textContent = '▶ Проиграть'; }
+$('slider').addEventListener('input', () => { stop(); renderSlider(); });
+$('cmp').addEventListener('input', renderSlider);
+$('play').onclick = () => {
+  if (timer) return stop();
+  const sl = $('slider');
+  if (Number(sl.value) >= R.p.H) sl.value = 1;
+  $('play').textContent = '⏸ Пауза';
+  timer = setInterval(() => {
+    sl.value = Math.min(R.p.H, Number(sl.value) + Math.max(1, Math.round(R.p.H / 120)));
+    renderSlider();
+    if (Number(sl.value) >= R.p.H) stop();
+  }, 70);
+};
+let rt, lastW = window.innerWidth;
+window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (window.innerWidth !== lastW) { lastW = window.innerWidth; redraw(); } }, 150); });
+/* ---------- иконки очистки ---------- */
+const ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></svg>';
+function clr(kind, y, k) {
+  const names = {dep: 'вклад', rate: 'ставка', term: 'срок', pre: 'досрочка'};
+  const label = kind === 'col' ? 'Сбросить колонку «' + names[k] + '» за год ' + y : 'Сбросить поле';
+  return '<button type="button" class="clr" data-clr="' + kind + '"' + (kind === 'col' ? ' data-y="' + y + '" data-col="' + k + '"' : '') + ' aria-label="' + label + '" title="' + label + '">' + ICON + '</button>';
+}
+function yearClear(y) {
+  return '<div class="yclr">Сбросить за год: ' + [['dep', 'вклад'], ['rate', 'ставка'], ['term', 'срок'], ['pre', 'досрочка']].map(([k, n]) => '<span>' + n + clr('col', y, k) + '</span>').join('') + '</div>';
+}
+const NO_ZERO = ['sum', 'term', 'years', 'payDay'];
+function resetInput(el) {
+  const k = el.dataset.k;
+  el.value = k ? (k === 'rate' || k === 'term' ? '' : '0') : (NO_ZERO.includes(el.id) ? '' : '0');
+  el.dispatchEvent(new Event('input', {bubbles: true}));
+}
+for (const el of document.querySelectorAll('#params input[type=number]')) {
+  const w = document.createElement('span'); w.className = 'fld';
+  el.before(w); w.append(el); w.insertAdjacentHTML('beforeend', clr('cell'));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-clr]'); if (!b) return;
+  e.preventDefault();
+  if (b.dataset.clr === 'cell') return resetInput(b.previousElementSibling);
+  const y = Number(b.dataset.y);
+  for (let m = (y - 1) * 12 + 1; m <= y * 12; m++) {
+    const el = $('yearsBox').querySelector('input[data-m="' + m + '"][data-k="' + b.dataset.col + '"]');
+    el.value = b.dataset.col === 'rate' || b.dataset.col === 'term' ? '' : '0';
+    (facts[m] = facts[m] || {})[b.dataset.col] = el.value;
+    el.classList.remove('bad');
+  }
+  save(); update();
+});
+
+/* ---------- краткая сводка ---------- */
+let summaryText = '';
+function miniChart(gains) {
+  const box = $('summary'), W = Math.max(280, Math.min(1100, (box.clientWidth || 700) - 40)), H = 170, L = 8, T = gains.length;
+  const hi = Math.max(0, ...gains), lo = Math.min(0, ...gains), span = hi - lo || 1;
+  const x = k => L + k / Math.max(1, T - 1) * (W - 2 * L), y = v => 22 + (hi - v) / span * (H - 48);
+  const area = f => 'M' + x(0) + ' ' + y(0) + gains.map((v, k) => 'L' + x(k).toFixed(1) + ' ' + y(f(v)).toFixed(1)).join('') + 'L' + x(T - 1) + ' ' + y(0) + 'Z';
+  const end = gains[T - 1];
+  return '<svg viewBox="0 0 ' + W + ' ' + H + '" font-size="12" role="img" aria-label="Выигрыш вклада по месяцам">' +
+    '<path d="' + area(v => Math.max(0, v)) + '" style="fill:var(--green)" opacity=".35"/><path d="' + area(v => Math.min(0, v)) + '" style="fill:var(--red)" opacity=".35"/>' +
+    '<path d="' + gains.map((v, k) => (k ? 'L' : 'M') + x(k).toFixed(1) + ' ' + y(v).toFixed(1)).join('') + '" style="fill:none;stroke:var(--ink)" stroke-width="2"/>' +
+    '<line x1="' + L + '" x2="' + (W - L) + '" y1="' + y(0) + '" y2="' + y(0) + '" style="stroke:var(--mut)" stroke-dasharray="3 3"/>' +
+    '<text x="' + L + '" y="' + (H - 6) + '" style="fill:var(--mut)">1 мес</text><text x="' + (W - L) + '" y="' + (H - 6) + '" text-anchor="end" style="fill:var(--mut)">' + T + ' мес</text>' +
+    '<text x="' + (W - L) + '" y="13" text-anchor="end" font-weight="700">в конце: ' + sgn(end) + '</text></svg>';
+}
+function renderSummary() {
+  if ($('summary').hidden) return;
+  const {p, S, win, tie, bestPre, fm, A, real, free, be} = R;
+  const s3 = S.s3, pre = S[bestPre], w = S[win];
+  const gains = s3.rows.slice(1).map((r, k) => r.net - pre.rows[k + 1].net);
+  const diff = s3.net - pre.net, adv = Math.abs(diff);
+  const preName = bestPre === 's1' ? 'уменьшением срока' : 'уменьшением платежа';
+  const money = fm ? 'ваши суммы из таблицы факта (' + rub(R.totalX) + ')' : rub(p.extra) + ' в месяц';
+  const cover = w.sav >= w.debt ? 'накоплений хватает, чтобы закрыть долг' : 'долг закрыть целиком не получится: не хватит ' + rub(w.debt - w.sav);
+  let title, speech, pros, cons;
+  if (tie) {
+    title = 'Ничья: выбирайте по удобству';
+    speech = ['При этих параметрах досрочка и вклад приходят к одному результату через ' + mons(p.H) + '.',
+      p.extra <= 0 && !fm ? 'Причина простая: свободных денег нет. Впишите доплату, и разница появится.' : 'Деньги не добавляют и не отнимают ничего в зависимости от того, куда вы их отправите. Решает ваше спокойствие.'];
+    pros = ['Ошибиться в деньгах здесь нельзя.', 'Вклад оставляет запас на чёрный день.'];
+    cons = ['Выгоды от выбора нет.', 'Любое изменение ставки вклада нарушит равенство.'];
+  } else if (win === 's3') {
+    title = 'Не несите деньги банку досрочно';
+    speech = ['<b>Пусть ваши деньги сначала поработают на вас.</b> Платите обязательный платёж по графику, а ' + money + ' отправляйте на вклад. Банк берёт с вас ' + pct(p.mr) + ', базовая ставка вклада — ' + pct(p.dr) + '.',
+      'Через ' + inYears(p.years) + ' ваш долг за вычетом накоплений окажется на <b>' + rub(adv) + '</b> лучше, чем у того, кто гасил досрочно (' + preName + '). Это ' + rub(real(adv)) + ' в сегодняшних деньгах.',
+      'Но это не бесплатный выигрыш. Он держится на ставке вклада и на вашей дисциплине, и на эту дату ' + cover + '.'];
+    pros = ['Выигрыш ' + sgn(adv) + ' против лучшей досрочки.', 'На счёте ' + rub(s3.sav) + ', которые можно снять при потере дохода.', 'Решение обратимо: если ставки упадут, накопления можно отправить в досрочку.'];
+    cons = [be === null ? 'Преимущество зависит от ставки вклада.' : 'Преимущество исчезает, если базовая ставка упадёт примерно до ' + pct(be) + '.',
+      'Долг банку больше: ' + rub(s3.debt) + ' против ' + rub(pre.debt) + '.', 'Обязательный платёж ' + rub(A) + ' не уменьшается.', p.taxOn ? 'Налог на проценты за срок: ' + rub(s3.taxTotal) + '.' : 'Налог на проценты в расчёте не учтён.'];
+  } else {
+    title = 'Гасите досрочно: это выгоднее вклада';
+    const cut = win === 's1' ? 'уменьшением срока' : 'уменьшением платежа';
+    speech = ['<b>Здесь каждый рубль полезнее в банке, чем на вкладе.</b> Направляйте ' + money + ' в досрочное погашение с ' + cut + '.',
+      'Через ' + inYears(p.years) + ' ваш результат будет на <b>' + rub(w.net - s3.net) + '</b> лучше, чем со вкладом (' + rub(real(w.net - s3.net)) + ' в сегодняшних деньгах). Долг составит ' + rub(w.debt) + ' вместо ' + rub(s3.debt) + '.',
+      'Цена этого: внесённые деньги назад не вернуть. Сначала отложите подушку безопасности.'];
+    pros = ['Выигрыш ' + sgn(w.net - s3.net) + ' против вклада.', 'Экономия на процентах банку: ' + rub(s3.intr - w.intr) + '.', 'Результат не зависит от будущих ставок по вкладам.'];
+    cons = ['Деньги заперты в квартире: при потере дохода их не снять.', win === 's1' ? 'Обязательный платёж до закрытия кредита не уменьшается.' : 'Срок кредита почти не сокращается.',
+      'Если ставка вклада вырастет, выбор придётся пересчитать.'];
+  }
+  const gainsBase = ['s1', 's2', 's3'].map(k => ({k, v: S[k].net - S.base.net}));
+  const mx = Math.max(1, ...gainsBase.map(g => Math.abs(g.v)));
+  const bars = gainsBase.map(g => '<div style="margin:8px 0"><div class="row" style="justify-content:space-between;font-size:13px"><span>' + NAMES[g.k] + '</span><b>' + sgn(g.v) + '</b></div><div style="height:10px;border-radius:6px;background:var(--soft)"><div style="height:10px;border-radius:6px;width:' + (Math.abs(g.v) / mx * 100) + '%;background:var(' + (g.k === win && !tie ? '--green' : '--blue') + ')"></div></div></div>').join('');
+  const cfg = rub(p.sum) + ' · ' + yrs(p.term) + ' · ипотека ' + pct(p.mr) + ' · вклад ' + pct(p.dr) + ' · доплата ' + (fm ? 'по факту' : rub(p.extra)) + ' · горизонт ' + yrs(p.years) + (p.taxOn ? ' · с налогом' : ' · без налога');
+  $('summary').innerHTML = '<section class="card" id="sumHead"><div class="small mut">' + cfg + '</div><div class="win">' + title + '</div><div class="kpis">' +
+    kpi(sgn(diff), 'вклад против лучшей досрочки') + kpi(rub(Math.abs(w.net)), w.net < 0 ? 'останется долга в лучшем варианте, если отдать все накопления' : 'останется вам в лучшем варианте после закрытия долга') + kpi(free ? free + '-й мес.' : 'не наступит', 'накопления во вкладном варианте догонят долг') + '</div></section>' +
+    '<section class="card"><h2>Вклад впереди или позади</h2>' + miniChart(gains) + '<h3 style="margin-top:14px">Выгода против «под подушку»</h3>' + bars + '</section>' +
+    '<section class="card speech"><h2>Что это значит для вас</h2>' + speech.map(t => '<p>' + t + '</p>').join('') + '</section>' +
+    '<div class="pc"><section class="card"><h3 class="pos">Плюсы</h3><ul>' + pros.map(t => '<li>' + t + '</li>').join('') + '</ul></section><section class="card"><h3 class="neg">Минусы и риски</h3><ul>' + cons.map(t => '<li>' + t + '</li>').join('') + '</ul></section></div>' +
+    '<section class="card"><div class="note" style="margin:0">' + freedomText() + '</div></section>' +
+    '<section class="card">' + stressHTML() + '</section>' +
+    '<div data-noexport>' +
+    '<button type="button" id="sumCopy" style="margin-top:12px">Копировать сводку</button> <span class="small mut" id="sumMsg"></span></div>';
+  const plain = h => { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; };
+  summaryText = [cfg, title, ...speech.map(plain), 'Стресс-тесты:', ...R.stress.list.map(x => '- ' + x.name + ': ' + (x.who === 'ничья' ? 'разницы нет' : x.who + ' лучше на ' + rub(Math.abs(x.diff)))), 'Плюсы:', ...pros.map(t => '- ' + plain(t)), 'Минусы:', ...cons.map(t => '- ' + plain(t))].join('\n');
+  $('sumCopy').onclick = () => copyText(summaryText, $('sumMsg'));
+}
+function copyText(text, msg) {
+  const fallback = () => {
+    const a = document.createElement('textarea'); a.value = text; document.body.append(a); a.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    a.remove(); msg.textContent = ok ? 'Скопировано' : 'Не удалось скопировать: выделите текст вручную';
+  };
+  if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => msg.textContent = 'Скопировано', fallback); else fallback();
+}
+
+/* ---------- встроенное ТЗ ---------- */
+function markdown(src) {
+  const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const inline = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+  let out = '', list = '', table = false;
+  const close = () => { if (list) out += '</' + list + '>'; list = ''; if (table) out += '</table></div>'; table = false; };
+  for (const line of src.split('\n')) {
+    let m;
+    if (/^\|/.test(line)) {
+      if (/^\|[-| :]+\|$/.test(line)) continue;
+      const cells = line.slice(1, -1).split('|').map(c => inline(c.trim()));
+      if (!table) { close(); table = true; out += '<div class="scroll"><table><tr>' + cells.map(c => '<th>' + c + '</th>').join('') + '</tr>'; }
+      else out += '<tr>' + cells.map(c => '<td>' + c + '</td>').join('') + '</tr>';
+    } else if ((m = line.match(/^(#{1,3}) (.*)/))) { close(); const h = Math.min(3, m[1].length + 1); out += '<h' + h + '>' + inline(m[2]) + '</h' + h + '>'; }
+    else if ((m = line.match(/^(-|\d+\.) (.*)/))) {
+      const tag = m[1] === '-' ? 'ul' : 'ol';
+      if (list !== tag) { close(); list = tag; out += '<' + tag + '>'; }
+      out += '<li>' + inline(m[2]) + '</li>';
+    } else if (line.trim()) { close(); out += '<p>' + inline(line) + '</p>'; }
+    else close();
+  }
+  close(); return out;
+}
+const TZ = $('tzSrc').textContent.trim();
+$('tz').innerHTML = markdown(TZ);
+$('tzCopy').onclick = () => copyText(TZ, $('tzMsg'));
+$('tzSave').onclick = () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([TZ], {type: 'text/markdown;charset=utf-8'})); a.download = 'TZ.md';
+  document.body.append(a); a.click(); a.remove();
+};
+
+/* ---------- тема, вид, вкладки ---------- */
+const UI = 'mortgage-ui-v1';
+let ui = {theme: 'light', view: 'auto'};
+try { Object.assign(ui, JSON.parse(localStorage.getItem(UI)) || {}); } catch (e) {}
+function applyUI() {
+  document.documentElement.dataset.theme = ui.theme;
+  $('vp').setAttribute('content', ui.view === 'pc' && screen.width < 900 ? 'width=1180, viewport-fit=cover' : 'width=device-width, initial-scale=1, viewport-fit=cover');
+  document.documentElement.classList.toggle('m', ui.view === 'phone' || (ui.view === 'auto' && window.innerWidth <= 540));
+  for (const b of $('themeSeg').children) { b.classList.toggle('on', b.dataset.themeV === ui.theme); b.setAttribute('aria-pressed', b.dataset.themeV === ui.theme); }
+  for (const b of $('viewSeg').children) { b.classList.toggle('on', b.dataset.viewV === ui.view); b.setAttribute('aria-pressed', b.dataset.viewV === ui.view); }
+}
+function redraw() { if ($('calc').hidden) renderSummary(); else { renderScissors(); renderSlider(); } }
+function setUI(key, v) { ui[key] = v; try { localStorage.setItem(UI, JSON.stringify(ui)); } catch (e) {} applyUI(); redraw(); }
+$('themeSeg').onclick = e => e.target.dataset.themeV && setUI('theme', e.target.dataset.themeV);
+$('viewSeg').onclick = e => e.target.dataset.viewV && setUI('view', e.target.dataset.viewV);
+function tab(sum) {
+  stop();
+  $('summary').hidden = !sum; $('calc').hidden = sum;
+  $('tabSum').classList.toggle('on', sum); $('tabCalc').classList.toggle('on', !sum);
+  redraw(); window.scrollTo(0, 0);
+}
+$('tabCalc').onclick = () => tab(false);
+$('tabSum').onclick = () => tab(true);
+window.addEventListener('resize', () => { if (ui.view === 'auto') applyUI(); });
+
+/* ================= ЭКСПОРТ: PNG / PDF / Excel (без библиотек) ================= */
+const THEME_NAMES = {light: 'светлая тема', dark: 'тёмная тема', mixed: 'комбинированная тема'};
+const isPhone = () => document.documentElement.classList.contains('m');
+const configName = () => ($('calc').hidden ? 'Краткая сводка' : 'Калькулятор') + ' · ' + THEME_NAMES[ui.theme] + ' · ' + (isPhone() ? 'вид «телефон»' : 'вид «ПК»');
+const fileName = ext => 'ipoteka_' + ($('calc').hidden ? 'svodka' : 'raschet') + '_' + ui.theme + '_' + (isPhone() ? 'phone' : 'pc') + '.' + ext;
+/* ---------- снимок экрана: обходим страницу и составляем список команд рисования ---------- */
+const clear = c => !c || c === 'transparent' || /rgba\(.*, 0\)$/.test(c);
+function rr(ctx, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function snapshot() {
+  document.documentElement.classList.add('exporting');
+  try {
+    const ops = [], solid = [], cuts = [];
+    const sx = window.scrollX, sy = window.scrollY;
+    const rect = el => { const r = el.getBoundingClientRect(); return {x: r.left + sx, y: r.top + sy, w: r.width, h: r.height}; };
+    const add = (r, draw, isSolid) => { ops.push({y0: r.y - 6, y1: r.y + r.h + 6, draw}); if (isSolid) solid.push([r.y, r.y + r.h]); };
+    let minX = 1e9, maxX = 0, minY = 1e9, maxY = 0;
+    const grow = r => { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x + r.w); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y + r.h); };
+    const font = cs => cs.fontStyle + ' ' + cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+    const text = (str, x, y, w, h, f, color, align) => add({x, y, w, h}, c => {
+      c.font = f; c.fillStyle = color; c.textBaseline = 'middle'; c.textAlign = align || 'left';
+      c.fillText(str, align === 'right' ? x + w : align === 'center' ? x + w / 2 : x, y + h / 2);
+    }, true);
+
+    function box(el, cs, r) {
+      const rad = parseFloat(cs.borderTopLeftRadius) || 0;
+      if (!clear(cs.backgroundColor)) add(r, c => { c.fillStyle = cs.backgroundColor; rr(c, r.x, r.y, r.w, r.h, rad); c.fill(); });
+      const sides = ['Top', 'Right', 'Bottom', 'Left'].map(s => ({w: parseFloat(cs['border' + s + 'Width']) || 0, s: cs['border' + s + 'Style'], c: cs['border' + s + 'Color']}));
+      if (sides.every(b => b.w && b.s !== 'none' && b.w === sides[0].w && b.c === sides[0].c)) {
+        const b = sides[0];
+        add(r, c => { c.strokeStyle = b.c; c.lineWidth = b.w; rr(c, r.x + b.w / 2, r.y + b.w / 2, r.w - b.w, r.h - b.w, rad); c.stroke(); });
+      } else sides.forEach((b, k) => {
+        if (!b.w || b.s === 'none' || clear(b.c)) return;
+        const L = [[r.x, r.y, r.x + r.w, r.y], [r.x + r.w, r.y, r.x + r.w, r.y + r.h], [r.x, r.y + r.h, r.x + r.w, r.y + r.h], [r.x, r.y, r.x, r.y + r.h]][k];
+        add(r, c => { c.strokeStyle = b.c; c.lineWidth = b.w; c.setLineDash(b.s === 'dashed' ? [4, 3] : []); c.beginPath(); c.moveTo(L[0], L[1]); c.lineTo(L[2], L[3]); c.stroke(); c.setLineDash([]); });
+      });
+    }
+    function svg(el) {
+      const r = rect(el); grow(r); solid.push([r.y, r.y + r.h]);
+      for (const n of el.querySelectorAll('line,rect,path,circle,polygon,text')) {
+        const cs = getComputedStyle(n);
+        if (cs.visibility === 'hidden' || cs.display === 'none' || n.id === 'hit') continue;
+        const m = n.getScreenCTM(); if (!m) continue;
+        const a = k => parseFloat(n.getAttribute(k)) || 0;
+        const tag = n.tagName, op = parseFloat(cs.opacity);
+        const fill = cs.fill, stroke = cs.stroke, lw = parseFloat(cs.strokeWidth) || 1;
+        const dash = cs.strokeDasharray === 'none' ? [] : cs.strokeDasharray.split(/[ ,]+/).map(parseFloat);
+        let path = null;
+        if (tag === 'path') path = new Path2D(n.getAttribute('d'));
+        else if (tag === 'line') { path = new Path2D(); path.moveTo(a('x1'), a('y1')); path.lineTo(a('x2'), a('y2')); }
+        else if (tag === 'circle') { path = new Path2D(); path.arc(a('cx'), a('cy'), a('r'), 0, 7); }
+        else if (tag === 'rect') { path = new Path2D(); const k = a('rx'), x = a('x'), y = a('y'), w = a('width'), h = a('height'), q = Math.min(k, w / 2, h / 2); path.moveTo(x + q, y); path.arcTo(x + w, y, x + w, y + h, q); path.arcTo(x + w, y + h, x, y + h, q); path.arcTo(x, y + h, x, y, q); path.arcTo(x, y, x + w, y, q); path.closePath(); }
+        else if (tag === 'polygon') { path = new Path2D('M' + n.getAttribute('points').trim().split(/\s+/).join('L') + 'Z'); }
+        const str = tag === 'text' ? n.textContent : '', f = tag === 'text' ? font(cs) : '', anchor = cs.textAnchor;
+        const tx = a('x'), ty = a('y');
+        ops.push({y0: r.y - 20, y1: r.y + r.h + 20, draw: c => {
+          c.save(); c.transform(m.a, m.b, m.c, m.d, m.e + sx, m.f + sy); c.globalAlpha = op;
+          if (tag === 'text') { c.font = f; c.fillStyle = fill; c.textBaseline = 'alphabetic'; c.textAlign = anchor === 'end' ? 'right' : anchor === 'middle' ? 'center' : 'left'; c.fillText(str, tx, ty); }
+          else {
+            if (fill !== 'none' && tag !== 'line' && !clear(fill)) { c.fillStyle = fill; c.fill(path); }
+            if (stroke !== 'none') { c.strokeStyle = stroke; c.lineWidth = lw; c.setLineDash(dash); c.stroke(path); }
+          }
+          c.restore();
+        }});
+      }
+    }
+    function control(el, cs, r) {
+      grow(r);
+      if (el.type === 'range') {
+        const k = (el.value - el.min) / Math.max(1, el.max - el.min), col = getComputedStyle(el).accentColor;
+        add(r, c => { c.fillStyle = col; rr(c, r.x, r.y + r.h / 2 - 3, r.w * k, 6, 3); c.fill(); c.globalAlpha = .25; rr(c, r.x, r.y + r.h / 2 - 3, r.w, 6, 3); c.fill(); c.globalAlpha = 1; c.beginPath(); c.arc(r.x + 8 + (r.w - 16) * k, r.y + r.h / 2, 8, 0, 7); c.fill(); }, true);
+        return;
+      }
+      box(el, cs, r); solid.push([r.y, r.y + r.h]);
+      if (el.type === 'checkbox') { if (el.checked) text('✓', r.x, r.y, r.w, r.h, font(cs), cs.color, 'center'); else add(r, c => { c.strokeStyle = cs.color; c.lineWidth = 1; rr(c, r.x, r.y, r.w, r.h, 3); c.stroke(); }); return; }
+      let v = el.tagName === 'SELECT' ? el.options[el.selectedIndex].text : el.value;
+      if (el.type === 'date' && v) v = v.split('-').reverse().join('.');
+      const ph = !v;
+      if (ph) v = el.placeholder || '';
+      const pad = parseFloat(cs.paddingLeft) || 0;
+      ops.push({y0: r.y - 4, y1: r.y + r.h + 4, draw: c => {
+        c.save(); c.beginPath(); c.rect(r.x + 1, r.y, r.w - 2, r.h); c.clip();
+        c.font = font(cs); c.fillStyle = cs.color; c.globalAlpha = ph ? .5 : 1; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(v, r.x + pad, r.y + r.h / 2); c.restore();
+      }});
+    }
+    function walk(el) {
+      if (el.matches('[data-noexport],button,.clr,.yclr,script,style')) return;
+      if (el.tagName === 'DETAILS' && !el.open) return;
+      const cs = getComputedStyle(el);
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      if (el.tagName.toLowerCase() === 'svg') return svg(el);
+      const r = rect(el);
+      if (el.matches('input,select')) return control(el, cs, r);
+      if (r.w && r.h) {
+        box(el, cs, r);
+        if (el !== $('page')) { if (!clear(cs.backgroundColor) || parseFloat(cs.borderTopWidth)) grow(r); }
+        if (el.matches('.card,.s,.kpi,h2,h3,details.year,.pc,.cards')) cuts.push(r.y - 4);
+      }
+      if (el.tagName === 'SUMMARY') text('▼', r.x, r.y + 4, 12, parseFloat(cs.fontSize) + 4, '10px sans-serif', cs.color);
+      if (el.tagName === 'LI') {
+        const list = el.parentElement, mark = list.tagName === 'OL' ? ([...list.children].indexOf(el) + 1) + '.' : '•';
+        text(mark, r.x - 18, r.y, 14, parseFloat(cs.lineHeight) || 20, font(cs), cs.color, 'right');
+      }
+      if (el.tagName === 'TD' && el.dataset.l) {
+        const ps = getComputedStyle(el, '::before');
+        if (ps.content && ps.content !== 'none') {
+          const ctx = snapshot.measure || (snapshot.measure = document.createElement('canvas').getContext('2d'));
+          ctx.font = font(ps);
+          const lines = [''];
+          for (const word of el.dataset.l.split(' ')) { const t = (lines.at(-1) + ' ' + word).trim(); if (ctx.measureText(t).width > r.w * 0.4 && lines.at(-1)) lines.push(word); else lines[lines.length - 1] = t; }
+          const lh = parseFloat(ps.fontSize) * 1.3;
+          lines.forEach((l, k) => text(l, r.x, r.y + (r.h - lh * lines.length) / 2 + k * lh, r.w * 0.4, lh, font(ps), ps.color));
+        }
+      }
+      const clip = cs.overflow === 'hidden' && el.closest('.stack');
+      if (clip) ops.push({y0: -1e9, y1: 1e9, draw: c => { c.save(); c.beginPath(); c.rect(r.x, r.y, r.w, r.h); c.clip(); }});
+      for (const n of el.childNodes) {
+        if (n.nodeType === 1) walk(n);
+        else if (n.nodeType === 3 && n.nodeValue.trim()) {
+          const range = document.createRange(), re = /[^ \n\t]+/g;
+          let m;
+          while ((m = re.exec(n.nodeValue))) {
+            range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+            let parts = [...range.getClientRects()].filter(q => q.width);
+            const draw = (str, q) => { const o = {x: q.left + sx, y: q.top + sy, w: q.width, h: q.height}; grow(o); text(str, o.x, o.y, o.w, o.h, font(cs), cs.color); };
+            if (parts.length === 1) draw(m[0], parts[0]);
+            else for (let k = 0; k < m[0].length; k++) { range.setStart(n, m.index + k); range.setEnd(n, m.index + k + 1); const q = range.getClientRects()[0]; if (q) draw(m[0][k], q); }
+          }
+        }
+      }
+      if (clip) ops.push({y0: -1e9, y1: 1e9, draw: c => c.restore()});
+    }
+    walk($('page'));
+    const bg = getComputedStyle(document.body).backgroundColor, ink = getComputedStyle(document.body).color;
+    const pad = 16, x = minX - pad, y = minY - pad - 26, w = maxX - minX + 2 * pad, h = maxY - y + pad;
+    text('Экспорт ' + new Date().toLocaleDateString('ru-RU') + ' · ' + configName(), minX, y + 8, maxX - minX, 18, '12px system-ui, sans-serif', ink);
+    return {ops, solid, cuts, x, y, w, h, bg};
+  } finally { document.documentElement.classList.remove('exporting'); }
+}
+/* рисуем полосу [from, from+height] снимка в отдельный холст */
+function paint(s, from, height, scale) {
+  const cv = document.createElement('canvas');
+  cv.width = Math.round(s.w * scale); cv.height = Math.round(height * scale);
+  const c = cv.getContext('2d');
+  c.fillStyle = s.bg; c.fillRect(0, 0, cv.width, cv.height);
+  c.scale(scale, scale); c.translate(-s.x, -from);
+  for (const op of s.ops) if (op.y1 >= from && op.y0 <= from + height) op.draw(c);
+  return cv;
+}
+/* где разрезать длинную страницу, не разрывая строки и графики */
+function breaks(s, maxH) {
+  const free = y => !s.solid.some(([a, b]) => y > a - 1 && y < b + 1);
+  const out = [], end = s.y + s.h;
+  let from = s.y;
+  while (end - from > maxH) {
+    const target = from + maxH;
+    let cut = Math.max(-1, ...s.cuts.filter(y => y > from + maxH * 0.6 && y <= target && free(y)));
+    if (cut < 0) { cut = target; while (cut > from + maxH * 0.4 && !free(cut)) cut -= 2; if (!free(cut)) cut = target; }
+    out.push([from, cut - from]); from = cut;
+  }
+  out.push([from, end - from]);
+  return out;
+}
+/* безопасный для iPhone размер холста: не более ~16 млн пикселей */
+const MAXPX = 16e6;
+
+/* синхронно: toDataURL надёжнее toBlob на iPhone */
+function canvasBytes(cv, type, q) {
+  const url = cv.toDataURL(type, q);
+  if (url.indexOf('data:' + type) !== 0) throw new Error('браузеру не хватило памяти на изображение: закройте длинные таблицы и повторите');
+  const bin = atob(url.slice(url.indexOf(',') + 1)), a = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function exportPNG() {
+  const s = snapshot();
+  const parts = breaks(s, Math.min(30000, MAXPX / s.w));
+  return parts.map(([from, h], k) => {
+    const scale = Math.max(1, Math.min(2, Math.sqrt(MAXPX / (s.w * h)), 30000 / h));
+    const cv = paint(s, from, h, scale), blob = new Blob([canvasBytes(cv, 'image/png')], {type: 'image/png'});
+    cv.width = cv.height = 0;
+    return {blob, name: parts.length > 1 ? fileName('png').replace('.png', '_' + (k + 1) + '.png') : fileName('png')};
+  });
+}
+
+/* ---------- PDF: страницы A4 с картинками ---------- */
+function pdfBlob(pages, W, H) {
+  const enc = new TextEncoder(), chunks = [], offs = [];
+  let len = 0;
+  const push = d => { const b = typeof d === 'string' ? enc.encode(d) : d; chunks.push(b); len += b.length; };
+  const obj = (n, body, stream) => { offs[n] = len; push(n + ' 0 obj\n' + body + '\n'); if (stream) { push('stream\n'); push(stream); push('\nendstream\n'); } push('endobj\n'); };
+  push('%PDF-1.4\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  const kids = pages.map((_, k) => (3 + k * 3) + ' 0 R').join(' ');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + kids + '] >>');
+  pages.forEach((pg, k) => {
+    const id = 3 + k * 3;
+    const content = enc.encode('q ' + pg.bg + ' rg 0 0 ' + W + ' ' + H + ' re f Q\n' + pg.items.map((it, j) => 'q ' + it.w.toFixed(2) + ' 0 0 ' + it.h.toFixed(2) + ' ' + it.x.toFixed(2) + ' ' + (H - it.y - it.h).toFixed(2) + ' cm /I' + j + ' Do Q').join('\n'));
+    const names = pg.items.map((_, j) => '/I' + j + ' ' + (id + 2 + j) + ' 0 R').join(' ');
+    pg.id = id; pg.content = content; pg.names = names;
+  });
+  // номера объектов картинок идут после всех страниц
+  let next = 3 + pages.length * 2;
+  offs.length = 3;
+  chunks.length = 0; len = 0;
+  push('%PDF-1.4\n');
+  obj(1, '<< /Type /Catalog /Pages 2 0 R >>');
+  obj(2, '<< /Type /Pages /Count ' + pages.length + ' /Kids [' + pages.map((_, k) => (3 + k * 2) + ' 0 R').join(' ') + '] >>');
+  pages.forEach((pg, k) => {
+    const id = 3 + k * 2, ids = pg.items.map(() => next++);
+    obj(id, '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ' + W + ' ' + H + '] /Contents ' + (id + 1) + ' 0 R /Resources << /XObject << ' + ids.map((n, j) => '/I' + j + ' ' + n + ' 0 R').join(' ') + ' >> >> >>');
+    obj(id + 1, '<< /Length ' + pg.content.length + ' >>', pg.content);
+    pg.items.forEach((it, j) => obj(ids[j], '<< /Type /XObject /Subtype /Image /Width ' + it.pw + ' /Height ' + it.ph + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + it.jpg.length + ' >>', it.jpg));
+  });
+  const xref = len;
+  push('xref\n0 ' + next + '\n0000000000 65535 f \n');
+  for (let n = 1; n < next; n++) push(String(offs[n]).padStart(10, '0') + ' 00000 n \n');
+  push('trailer\n<< /Size ' + next + ' /Root 1 0 R >>\nstartxref\n' + xref + '\n%%EOF');
+  return new Blob(chunks, {type: 'application/pdf'});
+}
+function exportPDF() {
+  const s = snapshot();
+  const two = s.w < 560;                                   // узкий «телефонный» вид: две колонки на альбомном листе
+  const W = two ? 842 : 595, H = two ? 595 : 842, M = 22, gap = 24;
+  const colW = two ? Math.min((W - 2 * M - gap) / 2, 340) : W - 2 * M;
+  const k = colW / s.w, maxH = (H - 2 * M - 14) / k;
+  const parts = breaks(s, maxH), perPage = two ? 2 : 1;
+  const bg = (s.bg.match(/\d+(\.\d+)?/g) || [255, 255, 255]).slice(0, 3).map(v => (v / 255).toFixed(3)).join(' ');
+  const pages = [];
+  const total = Math.ceil(parts.length / perPage);
+  for (let n = 0; n < total; n++) {
+    const pg = {bg, items: []};
+    const x0 = two ? (W - 2 * colW - gap) / 2 : M;
+    for (let j = 0; j < perPage && parts[n * perPage + j]; j++) {
+      const [from, h] = parts[n * perPage + j];
+      const cv = paint(s, from, h, Math.min(2.2, Math.sqrt(MAXPX / (s.w * h))));
+      const jpg = canvasBytes(cv, 'image/jpeg', 0.92);
+      pg.items.push({x: x0 + j * (colW + gap), y: M, w: colW, h: h * k, pw: cv.width, ph: cv.height, jpg});
+      cv.width = cv.height = 0;
+    }
+    const foot = document.createElement('canvas'); foot.width = 400; foot.height = 30;
+    const c = foot.getContext('2d'); c.fillStyle = s.bg; c.fillRect(0, 0, 400, 30); c.fillStyle = getComputedStyle(document.body).color; c.font = '18px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('стр. ' + (n + 1) + ' из ' + total, 200, 15);
+    const jpg = canvasBytes(foot, 'image/jpeg', 0.92);
+    pg.items.push({x: W / 2 - 100, y: H - M - 4, w: 200, h: 15, pw: 400, ph: 30, jpg});
+    pages.push(pg);
+  }
+  return [{blob: pdfBlob(pages, W, H), name: fileName('pdf'), info: total + ' ' + plural(total, 'страница', 'страницы', 'страниц')}];
+}
+
+/* готовый файл показываем кнопками: нажатие пользователя браузер не блокирует */
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let madeUrls = [];
+function showFiles(files) {
+  madeUrls.forEach(u => URL.revokeObjectURL(u)); madeUrls = [];
+  const panel = $('expPanel'); panel.hidden = false; panel.innerHTML = '';
+  files.forEach(f => {
+    const url = URL.createObjectURL(f.blob); madeUrls.push(url);
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = '<span class="small"><b>' + f.name + '</b> · ' + nf2.format(f.blob.size / 1048576) + ' МБ' + (f.info ? ' · ' + f.info : '') + '</span>' +
+      '<a class="btn main" href="' + url + '" download="' + f.name + '">Скачать</a><a class="btn" href="' + url + '" target="_blank" rel="noopener">Открыть</a>';
+    const file = typeof File === 'function' ? new File([f.blob], f.name, {type: f.blob.type}) : null;
+    if (file && navigator.canShare && navigator.canShare({files: [file]})) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn'; b.textContent = 'Поделиться';
+      b.onclick = () => navigator.share({files: [file]}).catch(() => {});
+      row.append(b);
+    }
+    panel.append(row);
+    if (!isIOS) row.querySelector('a').click();                 // на компьютере скачивание начинается само
+  });
+  const note = document.createElement('div'); note.className = 'small mut';
+  note.textContent = isIOS ? 'На iPhone нажмите «Поделиться» → «Сохранить в Файлы» или отправьте себе в мессенджер.' : 'Если скачивание не началось, нажмите «Скачать» или «Открыть». Ещё один способ — кнопка «Печать».';
+  const close = document.createElement('button'); close.type = 'button'; close.className = 'btn'; close.textContent = 'Закрыть'; close.onclick = () => { panel.hidden = true; };
+  panel.append(note, close);
+}
+for (const b of document.querySelectorAll('[data-export]')) b.onclick = () => {
+  const msg = $('expMsg'), all = document.querySelectorAll('[data-export]');
+  stop(); msg.textContent = 'Готовлю файл…'; all.forEach(x => x.disabled = true);
+  setTimeout(() => {
+    try { showFiles(({png: exportPNG, pdf: exportPDF})[b.dataset.export]()); msg.textContent = 'Файл готов'; }
+    catch (e) { console.error(e); msg.textContent = 'Не получилось: ' + e.message; }
+    all.forEach(x => x.disabled = false);
+  }, 40);
+};
+$('printBtn').onclick = () => window.print();
+
+/* ---------- очистка всех данных (кроме суммы, срока, ставки ипотеки и инфляции) ---------- */
+let undoState = null, undoTimer = null;
+const CLEARABLE = ['dr', 'extra', 'years'];
+$('clearAll').onclick = () => {
+  undoState = {v: CLEARABLE.map(id => $(id).value), tax: $('taxOn').checked, facts: JSON.parse(JSON.stringify(facts)), type: $('factType').value};
+  $('dr').value = 0; $('extra').value = 0; $('years').value = DEFAULTS.years;
+  $('taxOn').checked = false; $('factType').value = 'term';
+  facts = {}; syncFactInputs(); save(); update();
+  $('undoBox').hidden = false; clearTimeout(undoTimer);
+  undoTimer = setTimeout(() => { $('undoBox').hidden = true; undoState = null; }, 30000);
+};
+$('undoBtn').onclick = () => {
+  if (!undoState) return;
+  CLEARABLE.forEach((id, k) => $(id).value = undoState.v[k]);
+  $('taxOn').checked = undoState.tax; $('factType').value = undoState.type;
+  facts = undoState.facts; syncFactInputs(); save(); update();
+  $('undoBox').hidden = true; undoState = null;
+};
+
+applyUI();
+update();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6df067c5f934375',t:'MTc5Nzk0MTQ0Nw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6df067c5f934375',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
